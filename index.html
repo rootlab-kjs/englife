@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>생활영어</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#dc241f">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="claude:search" content="하루 세 개씩 자주 쓰는 영국식 서술어 패턴과 생활 문장을 익히는 모바일 학습 페이지. 문장마다 원어민 발음 듣기, 천천히 듣기, 3회 반복 듣기, 한국어 해설과 응용 패턴, 숙제 작성과 복습 기록이 있다. 지하철 노선도처럼 9시, 13시, 17시, 22시 학습 정거장이 이어진 화면. 영어 회화 일일 학습 앱, 플래시카드 복습장.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@500;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111214);--ink:light-dark(#151515,#f1f1f1);--mut:light-dark(#5d5d63,#a9a9b2);--line:light-dark(#e6e6ea,#2a2b30);--card:light-dark(#f5f5f7,#1b1c20);--red:#dc241f;--acc:light-dark(#9a6b00,#ffd24a);--blue:light-dark(#0019a8,#6f86ff);--ok:light-dark(#00782a,#3ccf6a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+.en{font-family:"Albert Sans","Noto Sans KR",sans-serif}
+button,select,textarea{font:inherit;color:inherit}
+button{min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);padding:0 14px;cursor:pointer}
+button:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+main{max-width:640px;margin:0 auto;padding:0 8px 110px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body class="nomic">
+<style>
+header{background:var(--red);color:#fff;position:sticky;top:0;z-index:4;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+header .in{max-width:640px;margin:0 auto;padding:8px 16px 8px}
+.hrow{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+header h1{font:800 19px/1.2 "Albert Sans","Noto Sans KR",sans-serif;margin:0}
+header p{margin:0;opacity:.9;font-size:13px}
+.tube{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:6px 0 0}
+.tube::before{content:"";position:absolute;left:12.5%;right:12.5%;top:20px;height:5px;background:#fff;border-radius:3px}
+.stop{position:relative;background:none;border:0;color:#fff;display:flex;flex-direction:row;justify-content:center;align-items:center;gap:0;padding:0;min-height:44px}
+.stop i{min-width:66px;height:34px;border-radius:17px;background:var(--red);border:3px solid #fff;display:grid;place-items:center;font:700 13px "Albert Sans","Noto Sans KR";font-style:normal;padding:0 8px;white-space:nowrap;display:flex;align-items:center;justify-content:center}
+.stop i{color:#fff}
+.tube.one1::before{display:none}
+.stop.on i{background:#fff;color:var(--red)}
+.stop.done i::before{content:"✓";font-weight:800;margin-right:3px}
+.stop small{display:none}
+</style>
+<header><div class="in">
+<div class="hrow"><h1>생활 영어 3문장</h1>
+<p id="sub">영국식 발음으로 하루 세 패턴</p></div>
+<div class="tube" id="tube"></div>
+</div></header>
+
+<style>
+.card{background:var(--card);border-radius:14px;padding:14px 12px;margin-top:10px}
+.lab{font-size:13px;color:var(--mut);font-weight:500;margin:0 0 6px}
+.big{font:700 clamp(26px,7vw,34px)/1.15 "Albert Sans","Noto Sans KR",sans-serif;margin:4px 0 8px}
+.ko{font-size:17px;margin:0 0 12px}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.pri{background:var(--red);border-color:var(--red);color:#fff;font-weight:700}
+.sec{background:var(--bg)}
+.tip{border-top:1px solid var(--line);padding:10px 0 0;margin:12px 0}
+.idm{margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
+.idm b{display:block;font-size:22px;color:var(--acc)}
+.idm span{font-size:15px}
+.chunks{font-size:20px;line-height:1.5;margin:0 0 6px;font-weight:500}
+.chunks b{color:var(--blue);font-weight:800;font-size:1.1em}
+.chunks .sl{color:var(--acc);font-weight:800}
+.steps{margin:12px 0 0;padding-left:20px}
+.sc .steps{list-style:none;padding-left:0}
+.one{display:flex;gap:4px}
+.exr{display:flex;gap:10px;align-items:flex-end}
+.ext{flex:1}
+.exbtn{display:flex;flex-direction:column;gap:5px;flex:none;width:58px}
+.exbtn button{width:100%}
+main .card .exbtn button{height:30px!important;min-height:30px!important;font-size:13px!important;padding:0 4px!important;border-radius:8px}
+main .card .exbtn button.gbt,main .card .exbtn button.ust{background:transparent!important}
+.sc .lab,.rvw .lab,.qpat,.rvb .lab{color:var(--ink)!important;font-weight:400!important;position:relative;padding-left:9px;line-height:1.3}
+.sc .lab::before,.rvw .lab::before,.qpat::before,.rvb .lab::before{content:"";position:absolute;left:0;top:50%;width:3px;height:.8em;transform:translateY(-50%);background:var(--red);border-radius:2px}
+main .card .exbtn button[data-act="rep"][data-act="rep"]:not(.x1):not(.x2):not(.x3):not(.x4):not(.x5):not(.x6):not(.x7):not(.x8):not(.x9){background:transparent!important;border-color:light-dark(#c9c9cf,#55565c)!important;color:var(--ink)!important}
+.prn{margin:4px 0 0;font-size:14px;line-height:1.45;color:var(--mut)}
+.prn i{font-style:normal;font-weight:700;color:var(--gbc);margin-right:6px;font-size:13px}
+.prn.us i{color:var(--blue)}
+.spd{display:flex;align-items:center;gap:8px;margin:6px 0 4px;font-size:13px;color:var(--mut)}
+.spd input{flex:1;accent-color:var(--red);min-height:36px}
+.spd b{font-size:14px;color:var(--ink);min-width:44px;text-align:right}
+.card button,.card .ex button,.card .acb,.back button,.mic{min-height:36px!important;height:36px;line-height:1}
+.card button.cd{height:auto}
+:root{--uk:light-dark(#b5121b,#ff5a5f)}
+.pri,.card .one .pri{background:#b5121b;border-color:#b5121b;color:#fff;font-weight:700}
+.card .ex .acb{color:#fff;background:#b5121b;border-color:#b5121b;font-weight:700}
+.card .ex .acb.us{color:#fff;background:var(--blue);border-color:var(--blue)}
+.alm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.alm label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mut)}
+.alm input{min-height:44px;font-size:17px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 10px}
+.hwi{list-style:none;padding:10px 0!important}
+.hwl{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.hwl b{font-family:"Albert Sans","Noto Sans KR",sans-serif;font-size:16px}
+.hko{margin:4px 0 0;font-size:14px}
+.hok{margin:4px 0 0;font-size:13px;color:var(--gbc)}
+.hfx{margin:8px 0 0;padding:8px 10px;border-left:3px solid var(--gbc);background:var(--bg);border-radius:6px}
+.hfx b{display:block;font-size:16px}
+.hfx span{display:block;font-size:13px;color:var(--mut)}
+.hwi .one{margin-top:8px;max-width:260px}
+.hwi>button{margin-top:6px}
+.eyb{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 4px;font-size:14px}
+.eyb b{color:var(--red);font-weight:800}
+:root[data-theme=dark] .eyb b{color:#ff5a52}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .eyb b{color:#ff5a52}}
+.eyb span:not(.tag){color:var(--mut);font-size:13px}
+.kbtn{width:100%;margin-top:12px;height:40px!important;min-height:40px!important;font-size:15px!important}
+.rvtop{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:14px 0 4px}
+.rvtop h2{margin:0}
+.rvm{flex-wrap:nowrap}
+.qsum{margin:0 0 4px;font-size:14px;color:var(--mut)}
+.qsum b{color:var(--ink)}
+.rvh{margin-bottom:2px}
+.hwbox{margin-top:16px;padding:12px;border:1px solid var(--line);border-radius:12px;background:light-dark(#fff,#18191c)}
+.hwbox .lab{margin-top:0}
+.hwcap{margin:14px 0 4px;font-size:13px;color:var(--mut)}
+.hwbox .hwlist{margin:0}
+.hwbox .hwi{border:1px solid var(--line)!important;border-radius:10px;padding:10px!important;margin-top:8px;background:var(--card)}
+.qz{padding:12px 0;border-top:1px solid var(--line)}
+.qz:first-of-type{border-top:0}
+.qpat{margin:0;font-size:12px;color:var(--mut)}
+.qko{margin:2px 0 8px;font-size:17px;font-weight:600}
+.qrow{display:flex;gap:6px;align-items:center}
+.qrow input{flex:1;min-width:0;height:36px;font-size:16px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 10px}
+.qrow .mic{position:static!important}
+main .qrow .qmic{width:38px!important;padding:0!important;flex:none}
+main .qrow .qmic span{display:none}
+main .qrow button{flex:none;padding:0 10px!important;white-space:nowrap}
+.qres{margin-top:8px}
+.qv{margin:0 0 6px;font-size:14px;font-weight:700}
+.qv.good{color:var(--gbc)}.qv.mid{color:#c98a00}.qv.bad{color:var(--red)}
+.qans b{display:block;font-size:17px}
+.qans mark{background:light-dark(#ffe08a,#6b5200);color:inherit;border-radius:3px;padding:0 2px}
+.dscroll{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;scroll-snap-type:x proximity}
+main .dscroll .dchip{flex:none;height:auto!important;min-height:48px!important;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px 10px!important;border-radius:10px;scroll-snap-align:start}
+.dchip b{font-size:14px}.dchip small{font-size:11px;color:var(--mut)}
+main .dscroll .dchip.on{background:var(--ink)!important;color:var(--bg)!important;border-color:var(--ink)!important}
+.dchip.on small{color:var(--bg)}
+.dchip.full b::after{content:" ✓";color:var(--gbc)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{min-height:36px;border-radius:18px;padding:0 12px;font-size:14px}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}
+.tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:10px;background:var(--card);border:1px solid var(--line);color:var(--mut)}
+.rvb .tag{margin-bottom:4px}
+.card .ex .acb{flex:none;white-space:nowrap;padding:0 8px;min-width:max-content;width:auto}
+.card .one button{flex:1 1 0;padding:0 2px;white-space:nowrap;font-size:13px}
+.back{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;padding:8px 12px;border-radius:12px;background:var(--card);font-size:14px}
+.back button{min-height:34px;background:var(--red);border-color:var(--red);color:#fff;font-size:14px}
+.calh{display:flex;align-items:center;justify-content:space-between}
+.calh b{font-size:17px}
+.calh button{width:40px;padding:0;font-size:20px}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:8px;text-align:center}
+.cal i{font-style:normal;font-size:12px;color:var(--mut)}
+.cal .cd{min-height:46px;border-radius:10px;padding:2px 0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:15px;font-weight:700;line-height:1.1}
+.card .cal button.cd{min-height:46px;padding:2px 0;font-size:15px}
+.cd small{font-size:10px;font-weight:500;color:var(--mut)}
+.cd.off{color:var(--line);font-weight:500}
+.cd.part{background:color-mix(in srgb,var(--red) 18%,var(--bg))}
+.cd.full{background:var(--red);color:#fff;border-color:var(--red)}
+.cd.full small{color:#fff}
+.cd.rv small{color:var(--blue)}
+.cd.now{outline:2px solid var(--blue);outline-offset:-2px}
+.cd.sel{box-shadow:0 0 0 2px var(--ink)}
+.card button{min-height:34px;padding:0 10px;font-size:14px;border-radius:9px}
+.card .row{gap:6px}
+.card .ex button,.card .acb{min-height:32px;padding:0 8px;min-width:0;font-size:13px}
+.card .ex button:not(.acb){width:34px;padding:0}
+.mic{min-height:30px!important;padding:0 8px!important;font-size:13px!important;gap:4px}
+.mic svg{width:16px;height:16px}
+.tw textarea{padding-bottom:44px}
+.tw{position:relative}
+main .tw textarea{min-height:44px!important;height:56px;padding:8px 10px!important}
+main .mo{position:static!important;height:36px!important;min-height:36px!important;font-size:14px!important;padding:0 12px!important}
+main .mo.on{background:var(--red)!important;border-color:var(--red)!important;color:#fff!important}
+.hwr{flex-wrap:nowrap}
+.hwr button{white-space:nowrap}
+.mic{position:absolute;right:8px;bottom:8px;display:flex;align-items:center;gap:6px;background:var(--card);font-size:14px}
+.mic.on{background:var(--red);border-color:var(--red);color:#fff}
+.tw textarea{padding-bottom:10px}
+
+.usb{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:700}
+.acb{flex:none;padding:0 10px;min-width:64px;font:700 13px "Albert Sans";color:var(--red);border-color:var(--red)}
+.acb.us{color:var(--blue);border-color:var(--blue)}
+.cmp{margin:6px 0 0}
+.cmp .chunks{font-size:18px;margin:0}
+.cmp .lab{margin:0}
+.rvb{padding:12px 0 4px;border-top:1px solid var(--line)}
+.rvb:first-of-type{border-top:0}
+.rvp{font-weight:800;font-size:20px;line-height:1.25;margin:0;color:var(--acc)}
+.rvm{margin:2px 0 6px;font-size:15px}
+.exb{padding:10px 0;border-top:1px solid var(--line)}
+.exb b{display:block;font-size:20px;line-height:1.3}
+.exb span{display:block;font-size:15px;color:var(--mut);margin:2px 0 10px}
+.steps b{color:var(--acc);margin-right:4px}
+.steps li{margin:0 0 8px;font-size:15px}
+.ex{display:flex;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.ex button{flex:none;width:44px;padding:0}
+.ex div{flex:1}
+.ex b{display:block;font-family:"Albert Sans","Noto Sans KR";font-size:17px}
+.ex span{font-size:14px;color:var(--mut)}
+textarea{width:100%;min-height:84px;font-size:16px;border-radius:12px;border:1px solid var(--line);background:var(--bg);padding:10px;resize:vertical}
+.hwlist{margin:8px 0 0;padding:0;list-style:none}
+.hwlist li{padding:8px 0;border-top:1px dashed var(--line);font-size:15px}
+.hwlist small{color:var(--mut);margin-right:6px}
+.known{color:var(--ok);font-weight:700}
+.note{font-size:13px;color:var(--mut);margin:10px 0 0}
+.item{display:flex;gap:10px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.item:first-child{border-top:0}
+.item .t{flex:1}
+.item .t b{display:block;font:700 17px/1.3 "Albert Sans","Noto Sans KR"}
+.item .t span{font-size:14px;color:var(--mut)}
+.item button{flex:none;width:44px;padding:0}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--line);flex:none}
+.dot.k{background:var(--ok)}
+h2{font:800 24px/1.1 "Albert Sans","Noto Sans KR";margin:22px 0 4px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.stats div{background:var(--card);border-radius:14px;padding:12px}
+.stats b{display:block;font:800 28px/1 "Albert Sans"}
+.stats span{font-size:13px;color:var(--mut)}
+.sticky{padding:10px 0}
+</style>
+<main id="app"><p class="note" style="padding-top:20px">불러오는 중…</p></main>
+
+<style>
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);z-index:5}
+nav .in{max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+nav button{border:0;border-radius:0;min-height:60px;background:none;font-size:14px;font-weight:500;color:var(--mut)}
+nav button.on{color:var(--red);font-weight:700;box-shadow:inset 0 3px 0 var(--red)}
+#bar{position:fixed;left:50%;transform:translateX(-50%);bottom:72px;background:var(--ink);color:var(--bg);border-radius:14px;padding:8px 8px 8px 14px;display:none;align-items:center;gap:10px;z-index:6;max-width:92vw}
+#bar button{min-height:36px;background:var(--red);border:0;color:#fff}
+
+/* uniform buttons */
+main button,#bar button{-webkit-appearance:none;appearance:none;box-sizing:border-box!important;border-width:1px!important;border-style:solid!important;font-size:14px!important;font-weight:600!important;margin:0!important}
+.card .ex .acb,.card .one .pri,.card .gbt{background:var(--bg)!important;color:var(--gbc)!important;border-color:var(--gbc)!important}
+.card .ex .acb.us,.card .one .usb,.card .ust{background:var(--bg)!important;color:var(--blue)!important;border-color:var(--blue)!important}
+:root{--gbc:light-dark(#1e7a46,#4cc47e)}
+main button:not(.pri):not(.usb):not(.acb):not(.gbt):not(.ust):not(.cd):not(.chip.on):not(.mic.on):not(.dchip.on){background:light-dark(#e7e7ec,#2c2d33)!important;border-color:light-dark(#e7e7ec,#2c2d33)!important;color:var(--ink)!important}
+main .pri{border-color:#b5121b!important;background:#b5121b!important;color:#fff!important}
+main .card .one button[data-act="rep"][data-act="rep"]:not(.x1):not(.x2):not(.x3):not(.x4):not(.x5):not(.x6):not(.x7):not(.x8){background:var(--bg)!important;border-color:var(--line)!important;color:var(--ink)!important}
+.card .one .pri{background:var(--bg)!important;border-color:var(--gbc)!important;color:var(--gbc)!important}
+main .row{align-items:center}
+main button{white-space:nowrap}
+.flag{font-size:20px;line-height:1;font-family:"Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji",sans-serif}
+#bar{height:36px;padding:0 0 0 12px!important;border-radius:9px;overflow:hidden;align-items:center}
+#bar button{border-radius:0!important;height:36px!important;min-height:36px!important;padding:0 14px!important}
+#bar.msg button{display:none}
+#bar.msg{padding-right:12px!important}
+#bar span{font-size:14px;line-height:1;white-space:nowrap}
+#bar button{white-space:nowrap}
+main button,#bar button{height:36px!important;min-height:36px!important;padding-top:0!important;padding-bottom:0!important;line-height:1!important;font-size:14px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;gap:4px;vertical-align:middle}
+main .cal button.cd{height:auto!important;min-height:46px!important;display:flex;flex-direction:column}
+main .mic{height:36px!important;min-height:36px!important}
+.tw textarea{padding-bottom:50px!important}
+.card .one .pri{background:#1e7a46;border-color:#1e7a46}
+.card .ex .acb:not(.us){background:#1e7a46;border-color:#1e7a46}
+</style>
+<div id="bar"><span id="barTxt">재생 중</span><button data-act="stop">정지</button></div>
+<nav><div class="in">
+<button data-tab="today" class="on">오늘</button>
+<button data-tab="review">복습</button>
+<button data-tab="list">전체 목록</button>
+<button data-tab="log">기록·설정</button>
+</div></nav>
+
+<script>
+if(!window.claude){(function(){
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ function mkDict(){if(!SR)return null;let r=null,P=null,F=null,S=null,stopRes=null;
+  return{onPartial:f=>{P=f},onFinal:f=>{F=f},onState:f=>{S=f},
+   start(){return new Promise((res,rej)=>{let ok=false;r=new SR();r.lang="en-GB";r.interimResults=true;r.continuous=false;r.maxAlternatives=1;
+    r.onstart=()=>{ok=true;S&&S({state:"listening"});res()};
+    r.onresult=e=>{let fin="",tmp="";for(let i=e.resultIndex;i<e.results.length;i++){const t=e.results[i][0].transcript;if(e.results[i].isFinal)fin+=t;else tmp+=t}
+     if(fin){F&&F({text:fin.trim()})}else if(tmp){P&&P({text:tmp.trim()})}};
+    r.onerror=ev=>{if(!ok)rej({code:ev.error==="not-allowed"||ev.error==="service-not-allowed"?"not_granted":ev.error})};
+    r.onend=()=>{r=null;S&&S({state:"idle",reason:"stopped"});if(stopRes){stopRes();stopRes=null}};
+    try{r.start()}catch(e){rej(e)}})},
+   stop(){return new Promise(res=>{if(!r)return res();stopRes=res;try{r.stop()}catch(e){res()}})}}}
+ const dl={save:async({filename,data})=>{const u=URL.createObjectURL(data);const a=document.createElement("a");a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000)}};
+ const d=mkDict();
+ window.claude={use:async n=>n==="dictation"?d:n==="downloads"?dl:null};
+})()}
+if("serviceWorker" in navigator&&location.protocol==="https:")addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+</script>
+<script>
+{
+const RAW=[
+["I'm about to + 동사원형","~하려던 참이야 / 막 ~하려고 해","I'm about to (아머바우투) + 할 행동","지금 당장, 어떤 행동을 시작하기 직전의 순간을 말할 때",[["I'm about to head out.","나 지금 막 나가려던 참이야."],["I'm about to grab a bite to eat.","나 지금 막 뭐 좀 먹으려던 참이야."]],"아머바우투 헤다웃 / 아머바우투 그래버 바잇투잇",["I'm about to를 또박또박 읽지 말고 '아머바우투' 한 덩어리로 빠르게.","head out은 '헤다웃', grab a bite to eat은 '그래버 바잇투잇'처럼 자음과 모음을 이어서.","영국식은 about의 t를 굴리지 않고 짧게 끊음: 미국식 '어바우러'와 차이."],"지금 막 하려던 일 하나를 I'm about to로 쓰기"],
+["I could do with + 명사","~가 있으면 좋겠다 / ~가 필요해","I could do with (아이 쿳두윋) + 필요한 것","직역하면 '~와 함께 할 수 있다'라 어색하지만, 영국인은 '지금 ~가 당긴다, 필요하다'를 이렇게 말함",[["I could do with a coffee.","커피 한 잔 마시고 싶다."],["I could do with some help.","도움이 좀 필요해."]],"아이 쿳두윋 어 커피 / 아이 쿳두윋 썸 헬프",["could do with를 '쿳두윋' 한 덩어리로, could의 d는 거의 들리지 않음.","coffee는 영국식으로 입을 둥글게 오므려 '커피'.","help의 l은 혀를 뒤로 당긴 어두운 소리 '헤얼프'에 가깝게."],"지금 필요한 것을 I could do with로 쓰기"],
+["I can't be bothered to + 동사원형","~하기 귀찮아 / ~할 기운이 없어","I can't be bothered to (아이 칸비 바더투) + 귀찮은 행동","하기 싫다기보다 '귀찮아서 안 한다'는 영국 구어 대표 표현",[["I can't be bothered to cook tonight.","오늘 밤엔 요리하기 귀찮아."],["I can't be bothered to go out.","나가기 귀찮아."]],"아이 칸비 바더투 쿡 터나잇 / 아이 칸비 바더투 거우 아웃",["can't는 영국식 '칸트'인데 뒤 be와 붙으면 t가 사라져 '칸비'.","bothered는 r 없이 '바더드', 뒤 to와 붙어 '바더투'.","go는 영국식 '거우'(미국식 '고우'와 차이)."],"요즘 귀찮은 일을 I can't be bothered to로 쓰기"],
+["I'm up for + 명사/~ing","~할 의향 있어 / 나 콜!","I'm up for (아이멉포) + 제안받은 것","제안에 '나 할래, 끼워줘'라고 반응할 때",[["I'm up for a drink after work.","퇴근하고 한잔 콜."],["Are you up for going out tonight?","오늘 밤 나갈 생각 있어?"]],"아이멉포러 드링크 아-프터 웍 / 아유업포 거우잉 아웃 터나잇",["I'm up for를 '아이멉포'로 붙이고 for는 약하게.","뒤가 모음이면 r이 살짝 연결: for a → '포러'.","after는 영국식 a를 길게 '아-프터', work은 r 없이 '웍'."],"친구 제안에 I'm up for로 답하기"],
+["I'd rather + 동사원형","차라리 ~할래 / ~하는 게 낫겠어","I'd rather (아잇라-더) + 고른 행동","둘 중 하나를 골라 내 선호를 부드럽게 말할 때",[["I'd rather stay in tonight.","오늘 밤엔 그냥 집에 있을래."],["I'd rather not talk about it.","그 얘긴 안 하고 싶어."]],"아잇라-더 스테이 인 터나잇 / 아잇라-더 낫 토-커바웃잇",["I'd의 d는 거의 안 들려 '아잇라더'.","rather는 영국식 a를 길게 '라-더'(미국식 '래더').","talk about it은 '토-커바웃잇'으로 이어서, talk의 l은 묵음."],"고민되는 두 선택지 중 I'd rather로 하나 고르기"],
+["I'm keen to + 동사원형","~하고 싶어 / ~하는 데 적극적이야","I'm keen to (아임 킨-투) + 하고 싶은 것","want보다 의욕과 설렘이 느껴지는 영국식 표현",[["I'm keen to try that new place.","새로 생긴 거기 꼭 가 보고 싶어."],["She's keen to help.","그녀가 적극적으로 돕고 싶어 해."]],"아임 킨-투 트라이 댓 뉴 플레이스 / 쉬즈 킨-투 헬프",["keen to는 '킨-투', ee를 길게.","new는 영국식 '뉴'(미국식 '누').","that new는 t를 끊어 '댓' 뉴'."],"해 보고 싶은 일을 I'm keen to로 쓰기"],
+["I'm meant to + 동사원형","~하기로 되어 있어 / 원래 ~해야 해","I'm meant to (아임 멘투) + 해야 하는 일","약속, 규칙, 계획상 해야 하는 일 (미국식 supposed to와 같은 뜻)",[["I'm meant to be at work by nine.","9시까지 출근해야 돼."],["We're meant to meet at six.","우리 6시에 만나기로 했어."]],"아임 멘투비 앳 웍 바이 나인 / 위어 멘투 미-탯 식스",["meant to는 t가 겹쳐서 하나만 '멘투'.","at work은 t를 끊어 '앳' 웍'.","meet at은 이어서 '미-탯'."],"오늘 해야 하는 일을 I'm meant to로 쓰기"],
+["I've been meaning to + 동사원형","안 그래도 ~하려고 했어","I've been meaning to (아이브빈 미-닝투) + 미뤄 둔 일","오래 마음먹고 있었는데 아직 못 한 일을 말할 때",[["I've been meaning to call you.","안 그래도 전화하려고 했어."],["I've been meaning to ask you something.","뭐 좀 물어보려고 했었어."]],"아이브빈 미-닝투 콜 유 / 아이브빈 미-닝투 아-스큐 썸띵",["I've been은 빠르게 '아이브빈', 영국식 been은 짧게 '빈'.","ask는 영국식 a를 길게 '아-스크', ask you는 '아-스큐'.","something의 th는 혀끝을 이 사이에."],"미뤄 둔 일을 I've been meaning to로 쓰기"],
+["I ended up + ~ing","결국 ~하게 됐어","I ended up (아이 엔디덥) + 결과","계획과 달리 결과적으로 그렇게 됐을 때",[["I ended up staying late.","결국 늦게까지 남았어."],["We ended up getting a taxi.","결국 택시 탔어."]],"아이 엔디덥 스테잉 레잇 / 위 엔디덥 게팅어 택시",["ended up은 이어서 '엔디덥'.","getting a는 영국식 t를 살려 '게팅어'(미국식 '게링어'와 차이).","late의 t는 끊기."],"어제 예상과 다르게 된 일을 I ended up으로"],
+["I'm used to + ~ing","~하는 데 익숙해","I'm used to (아임 유-스투) + 익숙한 행동","익숙한 습관이나 환경. used는 '유즈드'가 아니라 '유-스트'",[["I'm used to getting up early.","일찍 일어나는 거 익숙해."],["I'm not used to driving here.","여기서 운전하는 건 익숙하지 않아."]],"아임 유-스투 게팅업 얼-리 / 아임 낫 유-스투 드라이빙 히어",["used to는 s 소리로 '유-스투'(z 소리 아님).","getting up은 이어서 '게팅업'.","early는 r 없이 '얼-리', here는 '히어'."],"익숙한 습관을 I'm used to로 쓰기"],
+["It's not worth + ~ing","~할 가치가 없어 / ~해 봤자야","It's not worth (잇츠 낫 워-쓰) + 행동","시간, 돈, 노력에 비해 손해일 때",[["It's not worth waiting for.","기다릴 가치 없어."],["It's not worth arguing about.","싸울 일 아니야."]],"잇츠 낫 워-쓰 웨이팅 포 / 잇츠 낫 워-쓰 아-규잉 어바웃",["worth는 r 없이 '워-쓰', th는 혀끝.","not worth는 t를 끊어 '낫' 워쓰'.","arguing은 영국식 '아-규잉'."],"하지 않기로 한 일을 It's not worth로"],
+["There's no point in + ~ing","~해 봤자 소용없어","There's no point in (데어즈 너우 포인틴) + 행동","해도 의미 없다고 정리할 때",[["There's no point in worrying.","걱정해 봤자 소용없어."],["There's no point in going now.","지금 가 봤자 소용없어."]],"데어즈 너우 포인틴 워리잉 / 데어즈 너우 포인틴 거우잉 나우",["point in은 이어서 '포인틴'.","no는 영국식 '너우'.","There's는 r 없이 '데어즈'."],"걱정 하나를 There's no point in으로 정리하기"],
+["I can't help + ~ing","자꾸 ~하게 돼 / ~하지 않을 수 없어","I can't help (아이 칸 헬프) + 저절로 하는 행동","의지와 상관없이 그렇게 될 때",[["I can't help laughing.","자꾸 웃음이 나와."],["I can't help thinking about it.","자꾸 그 생각이 나."]],"아이 칸 헬프 라-핑 / 아이 칸 헬프 띵킹 어바웃잇",["can't help에서 t가 거의 사라져 '칸 헬프'.","laughing은 영국식 a를 길게 '라-핑'.","thinking의 th는 혀끝을 이 사이에."],"참을 수 없는 습관을 I can't help로"],
+["I'm in the middle of + ~ing","한창 ~하는 중이야","I'm in the middle of (아이민더 미들러브) + 하는 일","지금 손을 뗄 수 없을 때",[["I'm in the middle of cooking.","한창 요리하는 중이야."],["Can I call you back? I'm in the middle of something.","다시 전화해도 돼? 지금 뭐 하는 중이라."]],"아이민더 미들러브 쿠킹 / 캐나이 콜유백? 아이민더 미들러브 썸띵",["I'm in the를 '아이민더' 한 덩어리로.","middle of는 이어서 '미들러브'.","call you back은 '콜유백'."],"지금 하는 일을 I'm in the middle of로"],
+["I'm dying to + 동사원형","~하고 싶어 죽겠어","I'm dying to (아임 다잉투) + 간절한 것","아주 간절하게 원할 때",[["I'm dying to see the new film.","새 영화 보고 싶어 죽겠어."],["I'm dying to know what happened.","무슨 일인지 궁금해 죽겠어."]],"아임 다잉투 씨 더 뉴 필름 / 아임 다잉투 너우 왓' 해펀드",["dying to는 '다잉투'로 붙여서.","know는 영국식 '너우'.","what happened는 t를 끊어 '왓' 해펀드'. 영국은 movie보다 film."],"간절히 하고 싶은 일을 I'm dying to로"],
+["I can't wait to + 동사원형","빨리 ~하고 싶어 / ~가 너무 기다려져","I can't wait to (아이 칸 웨잇투) + 기대되는 일","신나는 기대를 표현할 때",[["I can't wait to see you.","빨리 보고 싶어."],["I can't wait to go on holiday.","휴가 가는 게 너무 기다려져."]],"아이 칸 웨잇투 씨 유 / 아이 칸 웨잇투 거우 온 할러데이",["can't wait은 t가 사라져 '칸 웨잇'.","wait to는 t 하나로 '웨잇투'.","holiday는 o를 둥글게 '할러데이'. 영국은 vacation 대신 holiday."],"기다려지는 일을 I can't wait to로"],
+["Would you mind + ~ing?","~해 주시겠어요?","Would you mind (우쥬 마인드) + 부탁할 행동","정중한 부탁. 대답 'Not at all'은 '괜찮아요, 해 드릴게요'",[["Would you mind closing the window?","창문 좀 닫아 주시겠어요?"],["Would you mind waiting a minute?","잠깐만 기다려 주시겠어요?"]],"우쥬 마인드 클러우징 더 윈더우 / 우쥬 마인드 웨이팅어 미닛",["Would you는 붙여서 '우쥬'.","closing은 영국식 '클러우징'.","waiting a는 t를 살려 '웨이팅어', minute는 '미닛'."],"정중한 부탁을 Would you mind로"],
+["Do you fancy + ~ing?","~할래?","Do you fancy (쥬 팬시) + 제안","영국식 가벼운 제안",[["Do you fancy going for a walk?","산책 갈래?"],["Do you fancy getting a takeaway?","포장 음식 시켜 먹을래?"]],"쥬 팬시 거우잉 포러 워-크 / 쥬 팬시 게팅어 테이커웨이",["Do you를 '쥬'로 줄여서.","for a는 '포러', walk은 l 묵음 '워-크'.","takeaway는 영국식 '포장/배달 음식' (미국 takeout)."],"친구에게 Do you fancy로 제안하기"],
+["I was wondering if + 문장","혹시 ~해도 될까 해서요","I was wondering if (아이워즈 원더링이프) + 부탁/질문","아주 공손하게 부탁이나 질문을 꺼낼 때",[["I was wondering if you could help me.","혹시 좀 도와주실 수 있을까 해서요."],["I was wondering if you're free tomorrow.","혹시 내일 시간 되시나 해서요."]],"아이워즈 원더링이프 유쿳 헬프 미 / 아이워즈 원더링이프 유어 프리 터모로우",["wondering if는 이어서 '원더링이프', r 굴리지 않음.","was는 약하게 '워즈'.","you could는 '유쿳'."],"거래처에 보낼 공손한 요청을 I was wondering if로"],
+["I'm in two minds about + ~ing","~할지 말지 고민돼","I'm in two minds about (아이민 투 마인즈어바웃) + 고민거리","마음이 반반일 때 쓰는 영국식 표현",[["I'm in two minds about going.","갈지 말지 고민돼."],["I'm in two minds about buying it.","살지 말지 고민 중이야."]],"아이민 투 마인즈어바웃 거우잉 / 아이민 투 마인즈어바웃 바잉잇",["I'm in은 이어서 '아이민'.","minds about은 '마인즈어바웃'.","buying it은 '바잉잇'."],"고민 중인 일을 I'm in two minds about으로"],
+["I'd better + 동사원형","~하는 게 좋겠어 (안 하면 곤란해)","I'd better (아잇베터) + 해야 할 일","해야 할 일을 스스로 챙길 때",[["I'd better get going.","이제 가 봐야겠어."],["I'd better not be late.","늦으면 안 되겠다."]],"아잇베터 겟' 거우잉 / 아잇베터 낫비 레잇",["I'd의 d는 거의 안 들림.","better는 영국식 t를 살려 '베터'(미국식 '베러').","get going은 t를 끊어 '겟' 거우잉'."],"지금 챙겨야 할 일을 I'd better로"],
+["I should have + 과거분사","~했어야 했는데","I should have (아이 슈더브) + p.p.","지난 일에 대한 후회",[["I should have left earlier.","더 일찍 나왔어야 했는데."],["I should have told you.","너한테 말했어야 했는데."]],"아이 슈더브 레프트 얼-리어 / 아이 슈더브 톨쥬",["should have는 '슈더브'로 줄여서(should've).","told you는 '톨쥬'.","earlier는 r 없이 '얼-리어'."],"후회되는 일을 I should have로"],
+["I might as well + 동사원형","(별수 없으니) 그냥 ~하지 뭐","I might as well (아이 마잇애즈웰) + 차선책","다른 선택지가 별로일 때",[["I might as well walk.","그냥 걸어가지 뭐."],["We might as well start now.","그냥 지금 시작하자."]],"아이 마잇애즈웰 워-크 / 위 마잇애즈웰 스타-트 나우",["might as well은 '마잇애즈웰' 한 덩어리, 영국식은 t를 굴리지 않고 끊음.","walk은 l 묵음 '워-크'.","start는 r 없이 a를 길게 '스타-트'."],"차선책을 I might as well로"],
+["It turns out (that) + 문장","알고 보니 ~더라","It turns out (잇 턴-자웃) + 밝혀진 사실","몰랐던 사실이 드러났을 때",[["It turns out she was right.","알고 보니 그녀 말이 맞았어."],["It turned out to be closed.","알고 보니 문 닫았더라."]],"잇 턴-자웃 쉬 워즈 라잇 / 잇 턴-다웃 투비 클러우즈드",["turns out은 r 없이 이어서 '턴-자웃'.","turned out은 '턴-다웃'.","right의 t는 끊기."],"알고 보니 달랐던 일을 It turns out으로"],
+["I'm having second thoughts about + 명사/~ing","~할지 다시 생각 중이야 (망설여져)","I'm having second thoughts about (아임 해빙 세컨 쏘-츠어바웃) + 결정한 일","이미 정한 걸 다시 고민할 때",[["I'm having second thoughts about the trip.","여행 갈지 다시 생각 중이야."],["I'm having second thoughts about moving.","이사할지 다시 고민 중이야."]],"아임 해빙 세컨 쏘-츠어바웃 더 트립 / 아임 해빙 세컨 쏘-츠어바웃 무-빙",["second thoughts에서 d가 생략돼 '세컨 쏘-츠'.","thoughts는 혀끝 th, '쏘-'를 길게.","thoughts about은 이어서 '쏘-츠어바웃'."],"다시 고민되는 결정을 second thoughts로"],
+["It's about time + 주어 + 과거형","이제 ~할 때가 됐어","It's about time (잇츠어바웃 타임) + 주어 + 과거형","진작 했어야 할 일을 재촉할 때. 뜻은 현재지만 동사는 과거형",[["It's about time we left.","이제 슬슬 갈 때 됐어."],["It's about time you got some rest.","이제 좀 쉴 때 됐어."]],"잇츠어바웃 타임 위 레프트 / 잇츠어바웃 타임 유 갓 썸 레스트",["It's about은 이어서 '잇츠어바웃'.","about time은 t를 끊어 '어바웃' 타임'.","got은 영국식 o를 둥글게 '갓'."],"미뤄 둔 일을 It's about time으로"],
+["I'm sick of + ~ing","~하는 거 지긋지긋해","I'm sick of (아임 씨커브) + 질린 일","반복에 질렸을 때",[["I'm sick of waiting.","기다리는 거 지겨워."],["I'm sick of eating the same thing.","맨날 같은 거 먹는 거 질려."]],"아임 씨커브 웨이팅 / 아임 씨커브 이-팅 더 세임 띵",["sick of는 이어서 '씨커브'.","waiting, eating은 영국식 t를 살려 '웨이팅', '이-팅'.","thing의 th는 혀끝."],"질린 일을 I'm sick of로"],
+["I'm into + 명사/~ing","요즘 ~에 빠져 있어","I'm into (아이민투) + 관심사","관심사, 취미를 말할 때",[["I'm really into baking at the moment.","요즘 베이킹에 푹 빠졌어."],["What are you into these days?","요즘 뭐에 빠져 있어?"]],"아이민투 베이킹 앳더 머우먼트 / 워타유 인투 디즈 데이즈",["I'm into는 붙여서 '아이민투'.","at the moment는 영국식 '요즘', moment는 '머우먼트'.","What are you는 '워타유'."],"요즘 빠진 것을 I'm into로"],
+["I'm off to + 장소","나 ~에 간다","I'm off to (아이모프 투) + 목적지","출발을 알릴 때 쓰는 영국 구어",[["I'm off to the gym.","나 헬스장 간다."],["I'm off to bed.","나 잔다."]],"아이모프 투 더 짐 / 아이모프 투 베드",["I'm off는 이어서 '아이모프', o를 둥글게.","to the는 약하게 '터더'.","bed는 짧게 '베드'."],"지금 가는 곳을 I'm off to로"],
+["How come + 주어 + 동사?","어째서 ~야? (왜?)","How come (하우컴) + 평서문 어순","why보다 부드럽고, 뒤 어순은 평서문 그대로",[["How come you're so tired?","어째서 그렇게 피곤해?"],["How come she didn't come?","그녀가 왜 안 왔어?"]],"하우컴 유어 써우 타이어드 / 하우컴 쉬 디든 컴",["How come은 한 덩어리 '하우컴'.","you're는 r 없이 '유어', tired는 '타이어드'.","didn't는 t가 사라져 '디든'."],"궁금한 이유를 How come으로"],
+["What if + 문장?","~하면 어쩌지? / ~하면 어때?","What if (워티프) + 상황","걱정을 말하거나 제안할 때",[["What if it rains?","비 오면 어쩌지?"],["What if we leave early?","우리 일찍 나가면 어때?"]],"워티프 잇' 레인즈 / 워티프 위 리-브 얼-리",["What if는 t를 가볍게 이어 '워티프'.","it rains는 t를 끊어 '잇' 레인즈'.","leave는 길게 '리-브'."],"걱정이나 제안을 What if로"],
+["No wonder + 문장","어쩐지 ~하더라","No wonder (너우 원더) + 납득한 사실","이유를 알고 납득할 때",[["No wonder you're tired.","어쩐지 피곤해 보이더라."],["No wonder it's so busy.","어쩐지 엄청 붐비더라."]],"너우 원더 유어 타이어드 / 너우 원더 잇츠 써우 비지",["No는 영국식 '너우'.","wonder는 r 없이 '원더'.","so는 '써우'."],"납득된 일을 No wonder로"],
+["I didn't mean to + 동사원형","~하려던 건 아니었어","I didn't mean to (아이 디든 민투) + 의도치 않은 행동","의도치 않은 실수를 사과할 때",[["I didn't mean to upset you.","기분 상하게 하려던 건 아니었어."],["Sorry, I didn't mean to interrupt.","죄송해요, 끼어들려던 건 아니었어요."]],"아이 디든 민투 업세츄 / 소리, 아이 디든 민투 인터럽트",["didn't의 t는 생략 '디든'.","mean to는 '민투'.","upset you는 이어서 '업세츄'."],"사과할 일을 I didn't mean to로"],
+["Feel free to + 동사원형","편하게 ~해","Feel free to (피얼 프리 투) + 허락할 행동","허락을 친절하게 줄 때",[["Feel free to ask me anything.","뭐든 편하게 물어봐."],["Feel free to help yourself.","편하게 갖다 드세요."]],"피얼 프리 투 아-스크 미 에니띵 / 피얼 프리 투 헬퓨어셀프",["feel의 l은 어둡게 '피얼'.","ask는 영국식 '아-스크'.","help yourself는 이어서 '헬퓨어셀프'."],"고객에게 쓸 안내를 Feel free to로"],
+["I'm thinking of + ~ing","~할까 생각 중이야","I'm thinking of (아임 띵킹어브) + 계획","아직 확정 안 된 계획",[["I'm thinking of getting a dog.","강아지 키울까 생각 중이야."],["I'm thinking of taking a day off.","하루 쉴까 생각 중이야."]],"아임 띵킹어브 게팅어 도그 / 아임 띵킹어브 테이킹어 데이오프",["thinking of는 이어서 '띵킹어브'.","dog는 영국식 o를 둥글게 '도그'.","day off는 '데이오프'."],"고민 중인 계획을 I'm thinking of로"],
+["It's been ages since + 과거형","~한 지 엄청 오래됐어","It's been ages since (잇츠빈 에이지즈 씬스) + 마지막으로 한 일","오랜만이라는 영국식 표현",[["It's been ages since we last met.","우리 마지막으로 본 지 엄청 오래됐다."],["It's been ages since I had a holiday.","휴가 간 지 엄청 오래됐어."]],"잇츠빈 에이지즈 씬스 위 라-슷 멧 / 잇츠빈 에이지즈 씬스 아이 해더 할러데이",["It's been은 '잇츠빈'.","last는 a를 길게 '라-슷', 끝 t는 생략.","had a는 '해더'."],"오래 못 한 일을 It's been ages since로"],
+["I'm running out of + 명사","~이 다 떨어져 가","I'm running out of (아임 러닝아우터브) + 부족한 것","시간, 돈, 인내심이 바닥날 때",[["I'm running out of time.","시간이 얼마 안 남았어."],["We're running out of milk.","우유 다 떨어져 가."]],"아임 러닝아우터브 타임 / 위어 러닝아우터브 미얼크",["running out of를 '러닝아우터브' 한 덩어리로.","영국식은 out of의 t를 살리거나 끊음(미국식 '아우러브'와 차이).","milk의 l은 어둡게 '미얼크'."],"바닥나는 것을 I'm running out of로"],
+["I'm on my way to + 장소","나 ~에 가는 중이야","I'm on my way to (아임 온마이 웨이투) + 목적지","이동 중이라고 알릴 때",[["I'm on my way to work.","출근하는 중이야."],["I'm on my way, see you soon.","가는 중이야, 곧 봐."]],"아임 온마이 웨이투 웍 / 아임 온마이 웨이, 씨유 순",["on my는 '온마이'.","way to는 '웨이투'.","work은 r 없이 '웍'."],"이동 중 메시지를 I'm on my way로"],
+["I'm not sure whether to + 동사원형","~할지 말지 모르겠어","I'm not sure whether to (아임 낫 쇼- 웨더투) + 고민되는 행동","결정을 못 했을 때",[["I'm not sure whether to go or not.","갈지 말지 모르겠어."],["I'm not sure whether to tell her.","그녀에게 말해야 할지 모르겠어."]],"아임 낫 쇼- 웨더투 거우 오- 낫 / 아임 낫 쇼- 웨더투 텔러",["sure는 영국식 '쇼-'.","whether의 th는 부드럽게 '웨더'.","tell her는 h가 약해져 '텔러'."],"결정 못 한 일을 I'm not sure whether to로"],
+["I'm getting used to + ~ing","~에 점점 익숙해지는 중이야","I'm getting used to (아임 게팅 유-스투) + 적응 중인 일","적응해 가는 중일 때",[["I'm getting used to working from home.","재택근무에 익숙해지는 중이야."],["I'm getting used to the cold.","추위에 적응하는 중이야."]],"아임 게팅 유-스투 워-킹 프럼 허움 / 아임 게팅 유-스투 더 커울드",["used to는 s 소리 '유-스투'.","home은 영국식 '허움', cold는 '커울드'.","getting은 t를 살려 '게팅'."],"적응 중인 일을 I'm getting used to로"],
+["It's worth + ~ing","~할 만해 / ~할 가치가 있어","It's worth (잇츠 워-쓰) + 추천할 행동","무언가를 추천할 때",[["It's worth a visit.","가 볼 만해."],["It's worth booking in advance.","미리 예약할 만해."]],"잇츠 워-써 비짓 / 잇츠 워-쓰 부킹 인 어드-반스",["worth a는 이어서 '워-써'.","worth의 th는 혀끝, r은 없음.","advance는 영국식 a를 길게 '어드-반스'."],"추천하고 싶은 것을 It's worth로"],
+["I can't get over + 명사","~이 믿기지 않아 / 너무 놀라워","I can't get over (아이 칸 게터우버) + 놀라운 것","'극복 못 한다'가 아니라 감탄, 놀람을 말할 때",[["I can't get over how big it is.","이게 이렇게 크다니 믿기지 않아."],["I can't get over the view.","경치가 믿기지 않을 만큼 좋아."]],"아이 칸 게터우버 하우 빅 잇 이즈 / 아이 칸 게터우버 더 뷰-",["get over는 영국식 t를 살려 '게터우버'(미국식 '게로우버'와 차이).","can't는 '칸'으로 짧게.","view는 길게 '뷰-'."],"놀라웠던 일을 I can't get over로"]
+];
+const US_PRON=["아머바우러 헤다웃 / 아머바우러 그래버 바잇투잇", "아이 쿳두윋 어 카-피 / 아이 쿳두윋 썸 헬프", "아이 캔비 바덜드 투 쿡 터나잇 / 아이 캔비 바덜드 투 고우 아웃", "아이멉폴러 드링크 애프털 월크 / 아유업폴 고우잉 아웃 터나잇", "아잇래덜 스테이 인 터나잇 / 아잇래덜 낫 타-커바우릿", "아임 킨-투 트라이 댓 누- 플레이스 / 쉬즈 킨-투 헬프", "아임 멘투비 앳 월크 바이 나인 / 위얼 멘투 미-랫 식스", "아이브빈 미-닝투 컬 유 / 아이브빈 미-닝투 애스큐 썸띵", "아이 엔디덥 스테잉 레잇 / 위 엔디덥 게링어 택시", "아임 유-스투 게링업 얼-리 / 아임 낫 유-스투 드라이빙 히얼", "잇츠 낫 월쓰 웨이링 폴 / 잇츠 낫 월쓰 알-규잉 어바웃", "데얼즈 노우 포인틴 워리잉 / 데얼즈 노우 포인틴 고우잉 나우", "아이 캔 헬프 래-핑 / 아이 캔 헬프 띵킹 어바우릿", "아이민더 미를러브 쿠킹 / 캐나이 컬유백? 아이민더 미를러브 썸띵", "아임 다잉투 씨 더 누- 필름 / 아임 다잉투 노우 왓 해펀드", "아이 캔 웨잇투 씨 유 / 아이 캔 웨잇투 고우 온 할러데이", "우쥬 마인드 클로우징 더 윈도우 / 우쥬 마인드 웨이링어 미닛", "쥬 팬시 고우잉 폴러 워-크 / 쥬 팬시 게링어 테이커웨이", "아이워즈 원더링이프 유쿳 헬프 미 / 아이워즈 원더링이프 유얼 프리 터마-로우", "아이민 투 마인즈어바웃 고우잉 / 아이민 투 마인즈어바웃 바잉잇", "아잇베럴 겟 고우잉 / 아잇베럴 낫비 레잇", "아이 슈러브 레프트 얼-리얼 / 아이 슈러브 톨쥬", "아이 마이래즈웰 워-크 / 위 마이래즈웰 스탈트 나우", "잇 털즈아웃 쉬 워즈 라잇 / 잇 털드아웃 투비 클로우즈드", "아임 해빙 세컨 따-츠어바웃 더 트립 / 아임 해빙 세컨 따-츠어바웃 무-빙", "잇츠어바웃 타임 위 레프트 / 잇츠어바웃 타임 유 갓 썸 레스트", "아임 씨커브 웨이링 / 아임 씨커브 이-링 더 세임 띵", "아이민투 베이킹 앳더 모우먼트 / 워러유 인투 디즈 데이즈", "아이마-프 투 더 짐 / 아이마-프 투 베드", "하우컴 유얼 쏘우 타이얼드 / 하우컴 쉬 디든 컴", "워리프 잇 레인즈 / 워리프 위 리-브 얼-리", "노우 원덜 유얼 타이얼드 / 노우 원덜 잇츠 쏘우 비지", "아이 디든 민투 업세츄 / 쏘-리, 아이 디든 민투 이너럽트", "필 프리 투 애스크 미 에니띵 / 필 프리 투 헬퓨얼셀프", "아임 띵킹어브 게링어 다-그 / 아임 띵킹어브 테이킹어 데이아-프", "잇츠빈 에이지즈 씬스 위 래스트 멧 / 잇츠빈 에이지즈 씬스 아이 해더 할러데이", "아임 러닝아우러브 타임 / 위얼 러닝아우러브 밀크", "아임 온마이 웨이투 월크 / 아임 온마이 웨이, 씨유 순", "아임 낫 슈얼 웨덜투 고우 오얼 낫 / 아임 낫 슈얼 웨덜투 텔러", "아임 게링 유-스투 월-킹 프럼 호움 / 아임 게링 유-스투 더 코울드", "잇츠 월써 비짓 / 잇츠 월쓰 부킹 인 어드밴스", "아이 캔 게로우벌 하우 빅 잇 이즈 / 아이 캔 게로우벌 더 뷰-"];
+const US_NOTE={"2": "미국에선 덜 쓰고 I don't feel like ~ing를 더 많이 씀", "5": "미국에선 I really want to ~ / I'm eager to ~가 더 흔함", "6": "미국에선 I'm supposed to ~가 더 흔함", "14": "미국에선 film보다 movie", "15": "미국에선 holiday 대신 vacation", "17": "미국에선 Do you wanna ~? / takeaway 대신 takeout", "19": "미국에선 I'm torn about ~이 더 흔함", "27": "미국에선 at the moment보다 right now", "28": "미국에선 I'm heading to ~ / I'm going to ~가 더 흔함", "35": "미국에선 holiday 대신 vacation"};
+const CATS=["일상·생활","약속·제안","감정·상태","대화·부탁","일·업무","여행·이동","전화·메시지","쇼핑·식당","자주 쓰는 문장"];
+let CURF=null;
+const CAT_OF=["일상·생활", "감정·상태", "감정·상태", "약속·제안", "약속·제안", "약속·제안", "일·업무", "대화·부탁", "일·업무", "일상·생활", "대화·부탁", "감정·상태", "감정·상태", "일·업무", "감정·상태", "약속·제안", "대화·부탁", "약속·제안", "대화·부탁", "감정·상태", "약속·제안", "감정·상태", "일상·생활", "대화·부탁", "약속·제안", "일상·생활", "감정·상태", "일상·생활", "일상·생활", "대화·부탁", "약속·제안", "대화·부탁", "대화·부탁", "대화·부탁", "약속·제안", "대화·부탁", "일·업무", "약속·제안", "감정·상태", "일·업무", "약속·제안", "감정·상태"];
+const BANK=RAW.map((r,i)=>({cat:CAT_OF[i],id:"b"+i,pat:r[0],mean:r[1],core:r[2],use:r[3],ex:r[4],pron:r[5],us:US_PRON[i]||"",usn:US_NOTE[i]||"",pts:r[6],hw:r[7],en:r[4][0][0],ko:r[4][0][1]}));
+const BDAYS=Math.floor(BANK.length/3);
+const START=new Date(2026,11,12);
+const SLOTS=[["09","아침"],["13","점심"],["17","저녁"],["22","복습"]];
+const IV=[1,2,4,7,15,30];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ymd=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const parse=s=>{const [y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
+const today=()=>ymd(new Date());
+const mid=d=>{const x=new Date(d);x.setHours(0,0,0,0);return x};
+const isLesson=d=>ymd(d)===ymd(START)||(d.getDay()>=1&&d.getDay()<=5);
+const LC={};function lessonOn(d){const k=ymd(d);if(LC[k]!==undefined)return LC[k];let n=0;const c=new Date(START);const e=mid(d);while(c<=e){if(isLesson(c))n++;c.setDate(c.getDate()+1)}return LC[k]=Math.max(1,n)}
+const DL={};function dateOf(n){if(DL[n])return new Date(DL[n]);let k=0;const c=new Date(START);for(let i=0;i<4000;i++){if(isLesson(c)){k++;if(k===n)break}c.setDate(c.getDate()+1)}DL[n]=c.getTime();return new Date(c)}
+const dayNum=()=>lessonOn(new Date());
+const vDate=()=>viewDay?parse(viewDay):mid(new Date());
+const vd=()=>lessonOn(vDate());
+const isRev=()=>!isLesson(vDate());
+const WK="일월화수목금토";
+const fmt=d=>`${d.getFullYear()}년 ${d.getMonth()+1}월 ${d.getDate()}일 (${WK[d.getDay()]})`;
+const curSlot=()=>{const h=new Date().getHours();return h>=22?3:h>=17?2:h>=13?1:h>=9?0:(h<5?3:0)};
+
+let alarmT=["09:00","13:00","17:00","22:00"],dl=null,listSalt=Math.random(),listCat="",viewDay=null,calY=null,calM=null,dict=null,micF=null,micBase="",prog={},gen={},tab="today",slot=curSlot(),db=null,uid=null,sample=null,tts=null,rate=1,voiceName="",playing=false;
+
+/* ---------- storage ---------- */
+function lsLoad(){try{const j=JSON.parse(localStorage.getItem("eng3")||"{}");if(Array.isArray(j.alarm)&&j.alarm.length===4)alarmT=j.alarm;prog=j.prog||{};gen=j.gen||{};rate=j.rate||1;voiceName=j.voice||""}catch(e){}}
+function lsSave(){try{localStorage.setItem("eng3",JSON.stringify({prog,gen,rate,voice:voiceName,alarm:alarmT}))}catch(e){}}
+const base=()=>"data/users/"+uid;
+async function put(key,val){lsSave();if(!db)return;try{await db.doc(base()+"/"+key).set(Object.assign({key},val))}catch(e){toast("저장 실패: 기기에만 저장됨")}}
+function saveP(id){put("p_"+id,prog[id])}
+
+/* ---------- content ---------- */
+function setFor(n){if(n<=BDAYS)return BANK.slice((n-1)*3,n*3);if(!CURF)return null;const i0=(n-BDAYS-1)*3;return [0,1,2].map(j=>{const x=CURF[(i0+j)%CURF.length];return Object.assign({en:x.ex[0][0],ko:x.ex[0][1]},x)})}
+const TOTAL_LESSONS=()=>BDAYS+Math.ceil((CURF?CURF.length:0)/3);
+function allItems(){const n=dayNum(),out=[],seen={};for(let d=1;d<=n;d++){const s=setFor(d);if(s)s.forEach(x=>{if(!seen[x.id]){seen[x.id]=1;out.push(Object.assign({day:d},x))}})}return out}
+function find(id){for(const x of BANK)if(x.id===id)return x;if(CURF){const x=CURF.find(q=>q.id===id);if(x)return Object.assign({en:x.ex[0][0],ko:x.ex[0][1]},x)}for(const k in gen)for(const x of gen[k])if(x.id===id)return x;return null}
+function P(id){return prog[id]||(prog[id]={k:0,r:0,l:"",hw:[]})}
+function due(id){const p=prog[id];if(!p||!p.k)return false;if(!p.l)return true;const d=parse(p.l);d.setDate(d.getDate()+IV[Math.min(p.r,IV.length-1)]);return ymd(d)<=today()}
+
+/* ---------- speech ---------- */
+let gb=[],us=[];
+function loadVoices(){if(!("speechSynthesis" in window))return;const v=speechSynthesis.getVoices();gb=v.filter(x=>/en[-_]GB/i.test(x.lang));us=v.filter(x=>/en[-_]US/i.test(x.lang));if(tab==="log")render()}
+if("speechSynthesis" in window){loadVoices();speechSynthesis.onvoiceschanged=loadVoices}
+function pickVoice(){return gb.find(v=>v.name===voiceName)||gb.find(v=>/female|Google UK English Female/i.test(v.name))||gb[0]||null}
+function wsSpeak(text,r,ac){return new Promise(res=>{const u=new SpeechSynthesisUtterance(text);u.lang=ac==="US"?"en-US":"en-GB";const v=ac==="US"?(us.find(x=>/Google US English/i.test(x.name))||us[0]):pickVoice();if(v)u.voice=v;u.rate=r;u.onend=res;u.onerror=res;speechSynthesis.speak(u)})}
+async function ttsSpeak(text,r,ac){try{await tts.speak(text,{language:ac==="US"?"en-US":"en-GB",rate:Math.max(.7,r)})}catch(e){if(e&&e.code==="viewer_stopped")throw e;try{await tts.speak(text,{language:"en",rate:Math.max(.7,r)})}catch(e2){}}}
+async function say(text,r,ac){r=r||rate;const has=ac==="US"?us.length:gb.length;if("speechSynthesis" in window&&has)return wsSpeak(text,r,ac);if(tts)return ttsSpeak(text,r,ac);if("speechSynthesis" in window)return wsSpeak(text,r,ac);toast("이 화면에서는 음성이 지원되지 않아요. Chrome에서 열어 주세요.")}
+function stopAll(){playing=false;try{speechSynthesis.cancel()}catch(e){}try{tts&&tts.stop()}catch(e){}$("#bar").style.display="none"}
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+async function playSeq(texts,label,rep){stopAll();playing=true;$("#bar").classList.remove("msg");$("#barTxt").textContent=label;$("#bar").style.display="flex";
+ for(const t of texts){for(let i=0;i<(rep||1);i++){if(!playing)return;await say(t);await wait(700)}}
+ playing=false;$("#bar").style.display="none"}
+
+/* ---------- views ---------- */
+function tube(){const n=vd(),s=setFor(n)||[],dk=ymd(vDate());if(isRev()){$("#tube").innerHTML=`<button class="stop on" data-slot="3" aria-label="주말 복습"><i>주말 복습 · 이번 주 패턴</i><small></small></button>`;$("#tube").style.gridTemplateColumns="1fr";$("#tube").classList.add("one1")}else{$("#tube").style.gridTemplateColumns="";$("#tube").classList.remove("one1");$("#tube").innerHTML=SLOTS.map((x,i)=>{const done=i<3?(s[i]&&P(s[i].id).hw.some(h=>h.d===dk)):false;return `<button class="stop${i===slot&&tab==="today"?" on":""}${done?" done":""}" data-slot="${i}" aria-label="${x[0]}시 ${x[1]}"><i>${x[0]}시 ${x[1]}</i><small></small></button>`}).join("")};
+ $("#sub").textContent=`${isRev()?"주말 복습":"Day "+n} · ${fmt(vDate())}`}
+
+function prn(x,j){const g=(x.pron||"").split(" / ")[j]||"",u=(x.us||"").split(" / ")[j]||"";return (g?`<p class="prn"><i>영국</i>${esc(g)}</p>`:"")+(u?`<p class="prn us"><i>미국</i>${esc(u)}</p>`:"")}
+function speedRow(){return `<div class="spd"><span>느리게</span><input type="range" class="rateR" min="0.6" max="1.4" step="0.05" value="${rate}" aria-label="듣기 속도"><span>빠르게</span><b class="rateV">${rate.toFixed(2)}x</b></div>`}
+function chunkHTML(x){const c=x.ch||x.en;return c.split("/").map(p=>esc(p.trim()).replace(/\*([^*]+)\*/g,"<b>$1</b>")).join(' <span class="sl">/</span> ')}
+function chunkList(x){const c=x.ch||x.en;return c.split("/").map(p=>p.replace(/\*/g,"").trim()).filter(Boolean)}
+function sentenceCard(x,i){const p=P(x.id);const mine=p.hw.slice().reverse();const ex=x.ex||[];
+ return `<section class="card sc">
+<p class="eyb"><b>${SLOTS[i][0]}시 ${SLOTS[i][1]} · 오늘의 패턴</b><span>Day ${vd()}</span>${x.cat?`<span class="tag">${esc(x.cat)}</span>`:""}</p>
+<p class="big en">${esc(x.pat||x.en)}</p>
+<p class="ko">${esc(x.mean||x.ko)}</p>
+<div class="idm"><p class="lab">핵심 구조</p><b class="en">${esc(x.core||"")}</b><span>${esc(x.use||"")}</span></div>
+<p class="lab" style="margin-top:18px">실전 예문 & 뜻</p>${speedRow()}
+${ex.map((e,j)=>`<div class="exb exr"><div class="ext"><p class="lab">예문 ${j+1}</p><b class="en">${esc(e[0])}</b><span>${esc(e[1])}</span>${prn(x,j)}</div><div class="exbtn"><button class="sec gbt" data-act="play" data-t="${esc(e[0])}">영국</button><button class="sec ust" data-act="play" data-a="US" data-t="${esc(e[0])}">미국</button><button class="sec" data-act="rep" data-t="${esc(e[0])}">반복</button></div></div>`).join("")}
+<div class="tip"><p class="lab">원어민 발음 & 포인트</p>
+${x.usn?`<p class="note" style="margin:6px 0 0">표현 차이: ${esc(x.usn)}</p>`:""}<p class="note" style="margin:6px 0 0">큰 차이: 영국식은 r을 굴리지 않고 t를 살리거나 끊음, 미국식은 r을 굴리고 모음 사이 t를 ㄹ처럼(water → 워러) 발음해요.</p>
+<ol class="steps">${(x.pts||[]).map((t,k)=>`<li><b>포인트 ${k+1}</b> ${esc(t)}</li>`).join("")}</ol>
+<p class="note">따라 하기: ① 천천히 듣고 한글 발음 보며 따라 말하기 → ② 3번 반복에 겹쳐 말하기(섀도잉) → ③ 화면 안 보고 말하기</p></div>
+<button class="pri kbtn" data-act="known" data-id="${x.id}">${p.k?"✓ 외웠어요 (다시 누르면 취소)":"외웠어요"}</button>
+<div class="hwbox"><p class="lab">숙제: ${esc(x.hw)}</p>
+<div class="tw"><textarea id="hw_${x.id}" placeholder="같은 패턴으로 영어 문장을 직접 써 보세요"></textarea></div>
+<div class="row hwr" style="margin-top:8px"><button class="pri" data-act="savehw" data-id="${x.id}">숙제 저장</button><button class="sec" data-act="playhw" data-id="${x.id}">내 문장 듣기</button><button class="sec mic mo" data-act="mic" data-f="hw_${x.id}" aria-label="말로 입력"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span>말로 입력</span></button></div>
+${mine.length?`<p class="hwcap">내가 쓴 문장 · 해석·첨삭</p><ul class="hwlist">${mine.map(h=>hwItem(h,x)).join("")}</ul>`:""}</div>
+</section>`}
+const exs=x=>(x.ex||[]).map(e=>e[0]);
+
+let pend={};
+function weekItems(){const e=vDate(),b=new Date(e);b.setDate(b.getDate()-6);const out=[];for(let k=1;k<=vd();k++){const d=dateOf(k);if(d>=b&&d<=e){const st=setFor(k);if(st)st.forEach(x=>out.push(Object.assign({day:k},x)))}}return out}
+function vToday(){const n=vd();
+ if(isRev()){const w=weekItems(),d=allItems().filter(x=>due(x.id));
+  return `<section class="card sc"><p class="lab">주말 복습 · ${fmt(vDate())}</p><p class="big">이번 주 ${w.length}패턴</p>${speedRow()}
+<div class="row" style="margin-bottom:8px"><button class="pri" data-act="playall" data-scope="week">▶ 연속 듣기</button><button class="sec" data-act="playall" data-scope="week3">각 3번씩</button></div>
+${w.map(x=>rvBlock(x,"wk",false)).join("")||"<p>이번 주에 배운 패턴이 없어요.</p>"}</section>
+<section class="card sc"><p class="lab">복습할 차례인 패턴</p>${d.length?d.map(x=>rvBlock(x,"rd",true)).join(""):"<p style='margin:0'>지금은 없어요.</p>"}</section>`}
+ const s=setFor(n);
+ if(!s)return `<section class="card"><p class="note">패턴 불러오는 중…</p></section>`;
+ if(slot<3)return sentenceCard(s[slot],slot);
+ const d=allItems().filter(x=>due(x.id));
+ return `<section class="card sc"><p class="lab">22시 복습 · Day ${n}</p><p class="big">오늘의 3패턴</p>${speedRow()}
+<div class="row" style="margin-bottom:8px"><button class="pri" data-act="playall" data-scope="today">▶ 연속 듣기</button><button class="sec" data-act="playall" data-scope="today3">각 3번씩</button></div>
+${s.map(x=>rvBlock(x,"rt",false)).join("")}
+<p class="note">숙제 완료 ${s.filter(x=>P(x.id).hw.some(h=>h.d===today())).length} / 3 · 안 한 숙제는 위 09·13·17시 버튼을 눌러 작성</p></section>
+<section class="card sc"><p class="lab">오늘 복습할 패턴</p>${d.length?d.map(x=>rvBlock(x,"rd",true)).join(""):`<p style="margin:0">오늘 복습할 패턴이 없어요. '외웠어요'를 누른 패턴이 1·2·4·7·15·30일 간격으로 돌아와요.</p>`}</section>`}
+
+function itemRow(x){const p=P(x.id);return `<div class="item"><span class="dot${p.k?" k":""}"></span><div class="t"><b>${esc(x.pat||x.en)}</b><span>${esc(x.mean||x.ko)}</span><span class="en" style="display:block">${esc(x.en)}</span></div><button data-act="playex" data-id="${x.id}" aria-label="예문 듣기">▶</button></div>`}
+function rvBlock(x,pre,grade){const p=P(x.id);const mine=p.hw.slice(-3).reverse();const f=pre+"_"+x.id;
+ return `<div class="rvb"><p class="en rvp">${esc(x.pat||x.en)}</p><p class="rvm">${esc(x.mean||x.ko)}</p>
+${(x.ex||[]).map((e,j)=>`<div class="ex"><div><b>${esc(e[0])}</b><span>${esc(e[1])}</span>${prn(x,j)}</div><button class="acb" data-act="play" data-t="${esc(e[0])}" aria-label="영국식 듣기">영국</button><button class="acb us" data-act="play" data-a="US" data-t="${esc(e[0])}" aria-label="미국식 듣기">미국</button></div>`).join("")}
+
+${grade?`<div class="row" style="margin-top:8px"><button class="sec" data-act="rv" data-ok="1" data-id="${x.id}">기억나요</button><button class="sec" data-act="rv" data-ok="0" data-id="${x.id}">헷갈려요</button></div>`:""}
+
+</div>`}
+function reviewRow(x){return `<div class="item" style="flex-wrap:wrap"><div class="t" style="flex-basis:70%"><b>${esc(x.pat||x.en)}</b><span>뜻을 떠올린 뒤 ▶로 예문 확인</span></div><button data-act="playex" data-id="${x.id}" aria-label="예문 듣기">▶</button>
+<div class="row" style="width:100%"><button class="sec" data-act="rv" data-ok="1" data-id="${x.id}">기억나요</button><button class="sec" data-act="rv" data-ok="0" data-id="${x.id}">헷갈려요</button></div></div>`}
+
+let revDays=5,revMode="today",revDay=0,revCat="",revSalt=0;
+function rng(seed){let a=0;for(const c of seed)a=(a*31+c.charCodeAt(0))|0;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function qStat(list){let t=0,o=0;list.forEach(x=>{const q=P(x.id).q||{};(x.ex||[]).forEach((e,j)=>{t++;if(q[j]&&q[j].ok)o++})});return [o,t]}
+let rcY=null,rcM=null;
+function rCal(days,by){const t=new Date();if(rcY===null){rcY=t.getFullYear();rcM=t.getMonth()}
+ const first=new Date(rcY,rcM,1),off=(first.getDay()+6)%7,dn=new Date(rcY,rcM+1,0).getDate(),tk=today();const set=new Set(days);
+ let c="";for(let i=0;i<off;i++)c+=`<span></span>`;
+ for(let d=1;d<=dn;d++){const dt=new Date(rcY,rcM,d),k=ymd(dt);const n=(dt>=START&&k<=tk&&isLesson(dt))?lessonOn(dt):0;
+  if(!n||!set.has(n)){c+=`<span class="cd off">${d}</span>`;continue}
+  const [o,tt]=qStat(by[n]);c+=`<button class="cd${tt&&o===tt?" full":o?" part":""}${k===tk?" now":""}${revDay===n?" sel":""}" data-rday="${n}">${d}<small>${o}/${tt}</small></button>`}
+ return `<section class="card"><div class="calh"><button data-rcal="-1" aria-label="이전 달">‹</button><b>${rcY}년 ${rcM+1}월</b><button data-rcal="1" aria-label="다음 달">›</button></div>
+<div class="cal"><i>월</i><i>화</i><i>수</i><i>목</i><i>금</i><i>토</i><i>일</i>${c}</div>
+<div class="row" style="margin-top:8px"><button class="${!revDay?"pri":"sec"}" data-rday="0">최근 ${Math.min(revDays,days.length)}일 보기</button></div>
+<p class="note">숫자 아래 = 맞힌 예문 / 전체. 진한 칸은 다 맞힌 날. 날짜를 누르면 그날만 복습해요.</p></section>`}
+function vReview(){const all=allItems();const by={};all.forEach(x=>(by[x.day]=by[x.day]||[]).push(x));
+ const days=Object.keys(by).map(Number).sort((a,b)=>b-a);const [ok,tot]=qStat(all);
+ const modes=`<div class="chips rvm"><button class="chip${revMode==="today"?" on":""}" data-rv="today">오늘</button><button class="chip${revMode==="cat"?" on":""}" data-rv="cat">상황별</button><button class="chip${revMode==="date"?" on":""}" data-rv="date">날짜별</button></div>`;
+ let sub="",body="";
+ if(revMode==="today"){
+  const tn=dayNum();let recent=isLesson(new Date())?tn-1:tn;let lbl="이전 학습일";if(recent<1){recent=tn;lbl="오늘 배운 것"}
+  const R0=by[recent]||[];
+  const pool=[];all.filter(x=>x.day<recent).forEach(x=>(x.ex||[]).forEach((e,j)=>pool.push([x,j,e])));
+  const r=rng(today()+"#"+revSalt);for(let i=pool.length-1;i>0;i--){const k=Math.floor(r()*(i+1));[pool[i],pool[k]]=[pool[k],pool[i]]}
+  const pick=pool.slice(0,6);
+  body=`<section class="card"><p class="lab">${lbl} · Day ${recent} · ${fmt(dateOf(recent))}</p>${R0.map(x=>(x.ex||[]).map((e,j)=>qItem(x,j,e)).join("")).join("")||"<p>아직 없어요.</p>"}</section>
+<section class="card"><div class="calh" style="margin-bottom:4px"><p class="lab" style="margin:0">랜덤 복습 · 그 전 날짜에서 ${pick.length}문장</p>${pool.length>6?`<button class="sec" data-act="shuf" style="width:auto;font-size:13px">다른 문장</button>`:""}</div>${pick.length?pick.map(([x,j,e])=>qItem(x,j,e)).join(""):"<p class='note'>이전 날짜가 쌓이면 여기에 무작위로 나와요.</p>"}</section>`;
+ }else if(revMode==="date"){
+  sub=rCal(days,by);
+  const list=revDay?[revDay]:days.slice(0,revDays);
+  body=list.map(d=>`<section class="card"><p class="lab">Day ${d} · ${fmt(dateOf(d))}</p>${by[d].map(x=>(x.ex||[]).map((e,j)=>qItem(x,j,e)).join("")).join("")}</section>`).join("")+(!revDay&&days.length>revDays?`<button class="sec" style="width:100%;margin-top:10px" data-act="more">이전 날짜 더 보기</button>`:"");
+ }else{
+  const cats=CATS.filter(c=>all.some(x=>x.cat===c));if(!revCat||!cats.includes(revCat))revCat=cats[0]||"";
+  sub=`<div class="chips">${cats.map(c=>{const L=all.filter(x=>x.cat===c);const [o,t]=qStat(L);return `<button class="chip${revCat===c?" on":""}" data-rcat="${esc(c)}">${esc(c)} ${o}/${t}</button>`}).join("")}</div>`;
+  const L=all.filter(x=>x.cat===revCat);
+  body=`<section class="card"><p class="lab">${esc(revCat)} · ${L.length}패턴</p>${L.map(x=>(x.ex||[]).map((e,j)=>qItem(x,j,e)).join("")).join("")||"<p>아직 배운 패턴이 없어요.</p>"}</section>`;
+ }
+ return `<div class="rvtop"><h2 class="rvh">말하기 복습</h2>${modes}</div><p class="qsum">맞힌 문장 <b>${ok}</b> / 전체 <b>${tot}</b> · 정답률 <b>${tot?Math.round(ok/tot*100):0}%</b></p>
+<div class="rvw">${sub}${speedRow()}${body}</div>`}
+function qItem(x,j,e){const q=(P(x.id).q||{})[j];const f="qa_"+x.id+"_"+j;
+ return `<div class="qz" id="qz_${x.id}_${j}"><p class="qpat">${esc(x.pat||"")}</p><p class="qko">${esc(e[1])}</p>
+<div class="qrow"><input id="${f}" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="영어로 말하거나 입력" data-id="${x.id}" data-j="${j}">
+<button class="mic qmic" data-act="mic" data-f="${f}" aria-label="말하기"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span></span></button>
+<button class="pri" data-act="qchk" data-id="${x.id}" data-j="${j}">확인</button>
+<button class="sec qtg" data-act="qtog" data-id="${x.id}" data-j="${j}">${q?"정답 닫기":"정답 보기"}</button></div>
+<div class="qres">${q?qResHTML(x,j,q):""}</div></div>`}
+function qResHTML(x,j,q){const e=x.ex[j];const cls=q.ok?"good":q.sc>=.6?"mid":"bad";
+ return `<p class="qv ${cls}">${q.ok?"✓ 정답":q.sc>=.6?"△ 거의 맞았어요":"✗ 다시 해 봐요"}${q.t?` · 내 답: ${esc(q.t)}`:""}</p>
+<div class="qans exr"><div class="ext"><b class="en">${hiAns(e[0],q.t||"")}</b>${prn(x,j)}</div><div class="exbtn"><button class="sec gbt" data-act="play" data-t="${esc(e[0])}">영국</button><button class="sec ust" data-act="play" data-a="US" data-t="${esc(e[0])}">미국</button></div></div>`}
+const CONTR={"i'm":"i am","you're":"you are","we're":"we are","they're":"they are","it's":"it is","that's":"that is","there's":"there is","what's":"what is","how's":"how is","where's":"where is","he's":"he is","she's":"she is","who's":"who is","i've":"i have","you've":"you have","we've":"we have","they've":"they have","i'll":"i will","you'll":"you will","we'll":"we will","they'll":"they will","it'll":"it will","i'd":"i would","you'd":"you would","we'd":"we would","can't":"can not","cannot":"can not","don't":"do not","doesn't":"does not","didn't":"did not","isn't":"is not","aren't":"are not","wasn't":"was not","weren't":"were not","won't":"will not","couldn't":"could not","shouldn't":"should not","wouldn't":"would not","haven't":"have not","hasn't":"has not","hadn't":"had not","mustn't":"must not","let's":"let us","gonna":"going to","wanna":"want to","gotta":"got to","ok":"okay"};
+function toks(t){return String(t).toLowerCase().replace(/[’‘]/g,"'").replace(/[^a-z0-9' ]+/g," ").split(/\s+/).filter(Boolean).flatMap(w=>(CONTR[w]||w.replace(/'s$/,"")).split(" "))}
+function lcs(a,b){const m=a.length,n=b.length,d=Array.from({length:m+1},()=>new Array(n+1).fill(0));for(let i=1;i<=m;i++)for(let k=1;k<=n;k++)d[i][k]=a[i-1]===b[k-1]?d[i-1][k-1]+1:Math.max(d[i-1][k],d[i][k-1]);return d[m][n]}
+function score(ans,got){const a=toks(ans),g=toks(got);if(!a.length||!g.length)return 0;return 2*lcs(a,g)/(a.length+g.length)}
+function hiAns(ans,got){const g=new Set(toks(got));return ans.split(/(\s+)/).map(w=>{if(/^\s+$/.test(w))return w;const k=toks(w);const hit=k.length&&k.every(t=>g.has(t));return got&&!hit?`<mark>${esc(w)}</mark>`:esc(w)}).join("")}
+function qCheck(id,j){const x=find(id);if(!x)return;const inp=document.getElementById("qa_"+id+"_"+j);const t=(inp&&inp.value||"").trim();if(!t){toast("먼저 말하거나 입력해 주세요");return}
+ const sc=score(x.ex[j][0],t);const p=P(id);p.q=p.q||{};p.q[j]={ok:sc>=.9,sc:Math.round(sc*100)/100,t,d:today()};saveP(id);
+ const box=document.querySelector("#qz_"+id+"_"+j+" .qres");if(box)box.innerHTML=qResHTML(x,j,p.q[j]);const tg=document.querySelector("#qz_"+id+"_"+j+" .qtg");if(tg)tg.textContent="정답 닫기";const qs=document.querySelector(".qsum");if(qs){const [o,tt]=qStat(allItems());qs.innerHTML=`맞힌 문장 <b>${o}</b> / 전체 <b>${tt}</b> · 정답률 <b>${tt?Math.round(o/tt*100):0}%</b>`}toast(sc>=.9?"정답!":sc>=.6?"거의 맞았어요":"다시 해 봐요")}
+
+function listBlock(x){const p=P(x.id);return `<div class="rvb">${x.cat&&!listCat?`<span class="tag">${esc(x.cat)}</span>`:""}<p class="en rvp">${p.k?'<span class="known">✓ </span>':""}${esc(x.pat||x.en)}</p><p class="rvm">${esc(x.mean||x.ko)}</p>
+${(x.ex||[]).length?"":`<p class="note" style="margin:0">예문과 발음은 Day ${x.day} 당일에 만들어져요.</p>`}${(x.ex||[]).map((e,j)=>`<div class="ex"><div><b>${esc(e[0])}</b><span>${esc(e[1])}</span>${prn(x,j)}</div><button class="acb" data-act="play" data-t="${esc(e[0])}" aria-label="영국식 듣기">영국</button><button class="acb us" data-act="play" data-a="US" data-t="${esc(e[0])}" aria-label="미국식 듣기">미국</button></div>`).join("")}
+
+</div>`}
+function vCal(){const t=new Date();if(calY===null){calY=t.getFullYear();calM=t.getMonth()}
+ const first=new Date(calY,calM,1),off=(first.getDay()+6)%7,days=new Date(calY,calM+1,0).getDate(),tk=today(),vk=ymd(vDate());
+ let cells="";for(let i=0;i<off;i++)cells+=`<span></span>`;
+ for(let d=1;d<=days;d++){const dt=new Date(calY,calM,d),k=ymd(dt);
+  if(dt<START||k>tk){cells+=`<span class="cd off">${d}${!(dt<START)&&isLesson(dt)?"":""}</span>`;continue}
+  const cls=`${k===tk?" now":""}${k===vk?" sel":""}`;
+  if(!isLesson(dt)){cells+=`<button class="cd rv${cls}" data-date="${k}" aria-label="${fmt(dt)} 주말 복습">${d}<small>복습</small></button>`;continue}
+  const s=setFor(lessonOn(dt));const k3=s?s.filter(x=>P(x.id).k).length:0,h=s&&s.some(x=>P(x.id).hw.length);
+  cells+=`<button class="cd${s&&k3===s.length?" full":k3?" part":""}${cls}" data-date="${k}" aria-label="${fmt(dt)} 외움 ${k3}/3">${d}<small>${k3}/3${h?" ✎":""}</small></button>`}
+ return `<section class="card"><div class="calh"><button data-cal="-1" aria-label="이전 달">‹</button><b>${calY}년 ${calM+1}월</b><button data-cal="1" aria-label="다음 달">›</button></div>
+<div class="cal"><i>월</i><i>화</i><i>수</i><i>목</i><i>금</i><i>토</i><i>일</i>${cells}</div>
+<p class="note">평일 = 새 패턴 3개(숫자 = 외운 수, ✎ = 숙제), 주말 = 복습. 진한 칸은 3개 모두 외운 날. 날짜를 누르면 그날로 이동해요.</p></section>`}
+function everyItem(){const out=[],seen={};for(let d=1;d<=Math.max(TOTAL_LESSONS(),dayNum());d++){const st=setFor(d);if(st)st.forEach(x=>{if(!seen[x.id]){seen[x.id]=1;out.push(Object.assign({day:d},x))}})}return out}
+function vList(){const all=allItems(),every=everyItem();const tn=dayNum();
+ const chips=`<div class="chips"><button class="chip${listCat?"":" on"}" data-cat="">날짜순</button>${CATS.map(c=>`<button class="chip${listCat===c?" on":""}" data-cat="${c}">${c} ${every.filter(x=>x.cat===c).length}</button>`).join("")}</div>`;
+ const head=`${vCal()}${speedRow()}<h2 style="margin-top:14px">배운 패턴 ${all.length}개 · 예문 ${all.reduce((n,x)=>n+(x.ex||[]).length,0)}개</h2><p class="note" style="margin:2px 0 8px">전체 보유 ${every.length}패턴 · 예문 ${every.reduce((n,x)=>n+(x.ex||[]).length,0)}개</p>${chips}`;
+ if(listCat){const L=every.filter(x=>x.cat===listCat);{const r=rng("L"+listSalt);for(let i=L.length-1;i>0;i--){const k=Math.floor(r()*(i+1));[L[i],L[k]]=[L[k],L[i]]}}const learned=L.filter(x=>x.day<=tn);
+  return head+`<div class="row" style="margin-top:8px"><button class="pri" data-act="playall" data-scope="cat">▶ 이 상황 연속 듣기</button><button class="sec" data-act="lshuf">순서 섞기</button></div><section class="card"><p class="lab">${esc(listCat)} · ${L.length}패턴 (배운 것 ${learned.length})</p>${L.map(x=>`<p class="lab" style="margin:12px 0 0">Day ${x.day} · ${fmt(dateOf(x.day))}${x.day>tn?" · 예정":""}</p>${listBlock(x)}`).join("")}</section>`}
+ const byDay={};all.forEach(x=>(byDay[x.day]=byDay[x.day]||[]).push(x));
+ return head+`<div class="row" style="margin-top:8px"><button class="pri" data-act="playall" data-scope="all">▶ 전체 연속 듣기</button><button class="sec" data-act="playall" data-scope="all3">각 3번씩</button></div>
+${Object.keys(byDay).sort((a,b)=>b-a).map(d=>`<section class="card" id="day-${d}"><p class="lab">Day ${d} · ${fmt(dateOf(+d))}</p>${byDay[d].map(listBlock).join("")}</section>`).join("")}`}
+
+function vLog(){const all=allItems();const hws=[];all.forEach(x=>P(x.id).hw.forEach(h=>hws.push({h,x})));hws.sort((a,b)=>a.h.d<b.h.d?1:-1);
+ const k=all.filter(x=>P(x.id).k).length;
+ const vs=gb.length?`<select id="voice" style="width:100%;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);padding:0 10px;font-size:16px">${gb.map(v=>`<option ${v.name===(pickVoice()||{}).name?"selected":""}>${esc(v.name)}</option>`).join("")}</select>`:`<p style="margin:0">${tts?"영국 영어(en-GB) 기기 음성이 없어 Claude 음성으로 읽어요.":"이 화면에서 영국 영어 음성을 찾지 못했어요."} 진짜 영국식 발음은 Chrome에서 이 페이지를 열고, 휴대폰 설정 → 일반 → 텍스트 음성 변환 → Google 음성 엔진 → 영어(영국) 음성 데이터를 설치하면 나와요.</p>`;
+ return `<h2>기록</h2><div class="stats"><div><b>${dayNum()}</b><span>학습 일차</span></div><div><b>${k}/${all.length}</b><span>외운 패턴</span></div><div><b>${hws.length}</b><span>숙제</span></div></div>
+<section class="card"><p class="lab">음성</p>${vs}
+<p class="lab" style="margin-top:14px">속도 ${rate.toFixed(2)}x</p><input id="rate" type="range" min="0.6" max="1.2" step="0.05" value="${rate}" style="width:100%;min-height:44px">
+<button class="sec" data-act="play" data-t="Fancy a cuppa? It's a bit nippy out today, isn't it?">▶ 음성 테스트</button>
+<p class="note">${db?"기록은 계정에 저장돼 폰과 PC 어디서 열어도 이어져요.":"기록은 이 기기 브라우저에 저장돼요."}</p></section>
+<section class="card"><p class="lab">공유하기</p>
+<p style="margin:0 0 10px;font-size:15px">버튼을 누르면 앱 링크와 소개 문구가 복사돼요. 카톡이나 문자에 붙여 넣어 보내세요.</p>
+<div class="row"><button class="pri" data-act="share">링크 복사해서 공유</button></div>
+<p class="note" style="word-break:break-all">https://rootlab-kjs.github.io/englife/</p>
+<p class="note">받는 사람이 로그인 없이 열려면 claude.ai 웹에서 이 앱의 공유(Share) 설정을 '링크가 있는 모든 사람'으로 켜 두어야 해요. 기록은 사람마다 따로 저장돼요.</p></section>
+<section class="card"><p class="lab">기록 백업 · 불러오기</p>
+<p style="margin:0 0 10px;font-size:15px">외운 표시, 숙제, 내가 만든 문장, 해석·첨삭, 알림 시간을 파일 하나로 저장해요. 구독을 바꾸거나 폰을 바꾸기 전에 받아 두세요.</p>
+<div class="row"><button class="pri" data-act="bk">백업 파일 저장</button><button class="sec" data-act="bkcopy">백업 내용 복사</button><button class="sec" data-act="rs">백업 불러오기</button></div>
+<input type="file" id="rsfile" accept=".json,application/json,text/plain" style="display:none">
+<p class="note">저장된 기록: 패턴 ${Object.values(prog).filter(p=>p.k||(p.hw||[]).length).length}개 · 숙제·내 문장 ${Object.values(prog).reduce((n,p)=>n+((p.hw||[]).length),0)}개${db?" · 계정에 저장 중":" · 이 기기에만 저장 중"}</p></section>
+<section class="card"><p class="lab">알림 설정 (매일 4번)</p>
+<div class="alm">${alarmT.map((v,i)=>`<label><span>${["아침","점심","저녁","복습"][i]}</span><input type="time" id="al${i}" value="${esc(v)}"></label>`).join("")}</div>
+<div class="row" style="margin-top:10px"><button class="pri" data-act="ics">폰 캘린더에 알림 추가</button></div>
+<ol class="steps"><li>버튼을 누르면 알림 파일(영어공부_알림.ics)이 저장돼요.</li><li>폰 '내 파일 → 다운로드'에서 파일을 열고 Samsung 캘린더로 가져오기.</li><li>매일 위 시간마다 캘린더 알림이 울려요. 시간을 바꾸면 기존 일정을 캘린더에서 지우고 다시 추가하세요.</li></ol>
+<p class="note">웹페이지는 폰 알람을 직접 걸 수 없어서 캘린더 알림 방식을 써요. 시계 앱 알람을 원하면 Claude 앱을 화면에 켜 둔 상태에서 "알람 설정해줘"라고 보내 주세요.</p></section>
+<section class="card"><p class="lab">폰 바탕화면에 설치</p><ol class="steps"><li>Chrome에서 이 페이지 주소를 엽니다.</li><li>오른쪽 위 ⋮ 메뉴 → 홈 화면에 추가 → 설치.</li><li>바탕화면의 생활영어 아이콘으로 열면 앱처럼 전체 화면으로 열려요. 기록은 이 폰에 저장되니 가끔 백업해 두세요.</li></ol></section>
+`}
+
+function render(){tube();$("#app").innerHTML=(tab==="today"&&needBk()?`<div class="back"><span>${db?"":"기록이 이 기기에만 저장 중이에요. "}일주일에 한 번 기록을 백업해 두세요.</span><button data-tab="log">백업</button></div>`:"")+(tab==="today"?((viewDay&&viewDay!==today()?`<div class="back"><span>${fmt(vDate())} 보는 중</span><button data-act="gotoday">오늘로</button></div>`:"")+vToday()):tab==="review"?vReview():tab==="list"?vList():vLog());
+ document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.tab===tab));document.body.classList.toggle("nomic",!dict);setMic()}
+
+function setMic(){document.querySelectorAll(".mic").forEach(b=>{const on=b.dataset.f===micF;b.classList.toggle("on",on);b.querySelector("span").textContent=b.dataset.f.startsWith("qa_")?"":(on?"듣는 중… 눌러서 끝":"말로 입력")})}
+function micText(extra){const ta=micF&&document.getElementById(micF);if(!ta)return;ta.value=(micBase?micBase+" ":"")+extra}
+function stopMic(){if(dict&&micF){try{dict.stop()}catch(_){}}micF=null}
+function buildIcs(){const pad=n=>String(n).padStart(2,"0");const z=d=>d.getUTCFullYear()+pad(d.getUTCMonth()+1)+pad(d.getUTCDate())+"T"+pad(d.getUTCHours())+pad(d.getUTCMinutes())+"00Z";
+ const names=["영어 패턴 (아침)","영어 패턴 (점심)","영어 패턴 (저녁)","영어 복습·숙제"],now=new Date();
+ const ev=alarmT.map((t,i)=>{const [h,m]=t.split(":").map(Number);const d=new Date();d.setHours(h,m,0,0);if(d<=now)d.setDate(d.getDate()+1);const e=new Date(d.getTime()+10*60000);
+  return ["BEGIN:VEVENT","UID:eng3-"+i+"-"+Date.now()+"@rootlabs","DTSTAMP:"+z(now),"DTSTART:"+z(d),"DTEND:"+z(e),"RRULE:FREQ=DAILY","SUMMARY:"+names[i],"DESCRIPTION:생활 영어 3문장 앱을 열어 학습하세요","BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:"+names[i],"TRIGGER:PT0M","END:VALARM","END:VEVENT"].join("\r\n")});
+ return ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//eng3//KO","CALSCALE:GREGORIAN",...ev,"END:VCALENDAR"].join("\r\n")+"\r\n"}
+function hwItem(h,x,showPat){const fixed=h.fx&&h.fx.trim()!==h.t.trim();
+ return `<li class="hwi"><div class="hwl"><small>${esc(h.d)}</small><b>${esc(h.t)}</b></div>
+${showPat?`<span class="note">${esc(x.pat||x.en)}</span>`:""}
+${h.ko?`<p class="hko">해석: ${esc(h.ko)}</p>`:(chk[h.d+h.t]?`<p class="note">해석·첨삭 중…</p>`:(sample?`<button class="sec" data-act="chk" data-id="${x.id}" data-t="${esc(h.t)}">해석·첨삭 받기</button>`:""))}
+${h.ko&&!fixed?`<p class="hok">✓ 자연스러운 문장이에요</p>`:""}
+${fixed?`<div class="hfx"><p class="lab" style="margin:0">고친 문장</p><b class="en">${esc(h.fx)}</b>${h.fko?`<span>${esc(h.fko)}</span>`:""}${h.why?`<p class="note" style="margin:4px 0 0">${esc(h.why)}</p>`:""}</div>`:""}
+<div class="one"><button class="sec gbt" data-act="play" data-t="${esc(fixed?h.fx:h.t)}">▶ 영국</button><button class="sec ust" data-act="play" data-a="US" data-t="${esc(fixed?h.fx:h.t)}">▶ 미국</button></div></li>`}
+let chk={},chkQ=0;
+async function checkHw(id,h){if(!sample||h.ko||chk[h.d+h.t])return;const x=find(id)||{};chk[h.d+h.t]=1;render();
+ const prompt=`A Korean adult is practising the English pattern "${x.pat||""}" (meaning: ${x.mean||""}). They wrote this sentence: "${h.t}"
+Check it as a friendly British English teacher. Return ONLY a JSON object with keys: ko (natural Korean translation of what they wrote, or of what they clearly meant), ok (true if it is grammatical and natural as everyday English), fx (the corrected, natural everyday sentence keeping their meaning and the target pattern if possible; the same sentence if ok), fko (Korean meaning of fx), why (if changed, one or two short Korean sentences on what was wrong and why; empty string if ok). Do not use the em dash character.`;
+ try{const r=await sample.json(prompt,{modelTier:"quick"});if(!r||typeof r!=="object")throw 0;
+  h.ko=String(r.ko||"");h.fx=String(r.fx||h.t);h.fko=String(r.fko||"");h.why=String(r.why||"");h.ok=!!r.ok;saveP(id)}
+ catch(e){toast(e&&e.code==="rate_limited"?"잠시 후 다시 시도해 주세요":"해석을 받지 못했어요")}
+ delete chk[h.d+h.t];render()}
+function autoCheck(){if(!sample)return;let n=0;for(const id in prog){for(const h of (prog[id].hw||[])){if(!h.ko&&n<5){n++;checkHw(id,h)}}}}
+function needBk(){let l="";try{l=localStorage.getItem("eng3bk")||""}catch(e){}const has=Object.values(prog).some(p=>p.k||(p.hw||[]).length);if(!has)return false;if(!l){let first="9999";for(const p of Object.values(prog)){for(const h of (p.hw||[]))if(h.d<first)first=h.d;if(p.l&&p.l<first)first=p.l}const d=new Date();d.setDate(d.getDate()-3);return first<=ymd(d)}return (Date.now()-(+l))>7*864e5}
+function markBk(){try{localStorage.setItem("eng3bk",String(Date.now()))}catch(e){}}
+function backupText(){const pr={};for(const id in prog){const p=prog[id];if(p&&(p.k||(p.hw||[]).length||p.l))pr[id]=p}return JSON.stringify({app:"eng3",v:1,saved:new Date().toISOString(),prog:pr,alarm:alarmT,rate,voice:voiceName})}
+function restore(txt){let j;try{j=JSON.parse(txt)}catch(e){toast("백업 파일을 읽지 못했어요");return}
+ if(!j||j.app!=="eng3"||typeof j.prog!=="object"){toast("이 앱의 백업 파일이 아니에요");return}
+ let n=0;for(const id in j.prog){const a=j.prog[id]||{},b=P(id);const hw=(b.hw||[]).slice();
+  for(const h of (a.hw||[]))if(h&&h.t&&!hw.some(q=>q.d===h.d&&q.t===h.t))hw.push(Object.assign({},h));
+  const newer=(a.l||"")>(b.l||"");prog[id]={k:newer?(a.k||0):(b.k||a.k||0),r:newer?(a.r||0):(b.r||0),l:newer?a.l:(b.l||a.l||""),hw};saveP(id);n++}
+ if(Array.isArray(j.alarm)&&j.alarm.length===4)alarmT=j.alarm;if(j.rate)rate=j.rate;if(j.voice)voiceName=j.voice;lsSave();render();toast(`불러오기 완료 · 패턴 ${n}개`)}
+let tt;function toast(m){$("#barTxt").textContent=m;$("#bar").style.display="flex";$("#bar").classList.toggle("msg",!playing);clearTimeout(tt);tt=setTimeout(()=>{if(!playing)$("#bar").style.display="none"},2500)}
+
+/* ---------- generation ---------- */
+
+/* ---------- events ---------- */
+document.addEventListener("click",async e=>{const t=e.target.closest("button");if(!t)return;
+ if(t.dataset.tab){tab=t.dataset.tab;stopAll();stopMic();render();scrollTo(0,0);return}
+ if(t.dataset.slot){tab="today";slot=+t.dataset.slot;stopAll();stopMic();render();scrollTo(0,0);return}
+ if(t.dataset.date){viewDay=t.dataset.date===today()?null:t.dataset.date;tab="today";slot=0;stopAll();render();scrollTo(0,0);return}
+ if(t.dataset.cat!==undefined&&t.classList.contains("chip")){listCat=t.dataset.cat;listSalt=Math.random();stopAll();render();return}
+ if(t.dataset.cal){calM+=+t.dataset.cal;if(calM<0){calM=11;calY--}if(calM>11){calM=0;calY++}render();return}
+ const a=t.dataset.act,id=t.dataset.id;
+ if(a==="qchk"){qCheck(id,+t.dataset.j);return}
+ if(a==="shuf"){revSalt++;render();return}
+ if(a==="lshuf"){listSalt=Math.random();render();return}
+ if(t.dataset.rcal){rcM+=+t.dataset.rcal;if(rcM<0){rcM=11;rcY--}if(rcM>11){rcM=0;rcY++}render();return}
+ if(t.dataset.rv){revMode=t.dataset.rv;render();return}
+ if(t.dataset.rday!==undefined){revDay=+t.dataset.rday;render();scrollTo(0,0);return}
+ if(t.dataset.rcat!==undefined){revCat=t.dataset.rcat;render();return}
+ if(a==="qtog"){const x=find(id),j=+t.dataset.j;const box=document.querySelector("#qz_"+id+"_"+j+" .qres");if(!x||!box)return;if(box.innerHTML.trim()){box.innerHTML="";t.textContent="정답 보기"}else{const q=(P(id).q||{})[j];box.innerHTML=q?qResHTML(x,j,q):qResHTML(x,j,{ok:false,sc:0,t:""}).replace(/<p class="qv[^>]*>.*?<\/p>/,"");t.textContent="정답 닫기"}return}
+ if(a==="more"){revDays+=5;render();return}
+ if(a==="gotoday"){viewDay=null;slot=curSlot();render();scrollTo(0,0);return}
+ if(a==="mic"){const f=t.dataset.f;const ta=document.getElementById(f);if(!dict){toast("지금은 마이크 입력을 쓸 수 없어요. 키보드로 입력해 주세요");return}
+  if(micF===f){dict.stop().catch(()=>{});return}
+  if(micF){try{dict.stop()}catch(_){}}
+  micF=f;micBase=f.startsWith("qa_")?"":(ta?ta.value.replace(/\s+$/,""):"");if(f.startsWith("qa_")&&ta)ta.value="";
+  dict.start().catch(err=>{micF=null;setMic();toast(err&&err.code==="not_granted"?"마이크 권한이 꺼져 있어요":"마이크를 시작하지 못했어요")});setMic();return}
+ if(a==="play"){stopAll();playing=true;await say(t.dataset.t,0,t.dataset.a);playing=false}
+ else if(a==="slow"){stopAll();await say(t.dataset.t,Math.max(.6,rate*.7),t.dataset.a)}
+ else if(a==="rep")playSeq([t.dataset.t],"5번 반복 중",5);
+ else if(a==="playex"){const x=find(id);if(x)playSeq(exs(x),"예문 듣는 중",1)}
+ else if(a==="stop")stopAll();
+ else if(a==="known"){const p=P(id);p.k=p.k?0:1;p.r=0;p.l=today();saveP(id);render()}
+ else if(a==="rv"){const p=P(id);if(t.dataset.ok==="1")p.r=Math.min(p.r+1,IV.length-1);else p.r=0;p.l=today();saveP(id);render();toast(t.dataset.ok==="1"?"다음 복습은 "+IV[p.r]+"일 뒤":"내일 다시 나와요")}
+ else if(a==="savehw"){const ta=document.getElementById(t.dataset.f||"hw_"+id),v=(ta.value||"").trim();if(!v){toast("먼저 문장을 써 주세요");return}const h={d:today(),t:v};P(id).hw.push(h);saveP(id);render();toast(sample?"저장됨 · 해석과 첨삭 중":"저장됨");checkHw(id,h)}
+ else if(a==="playhw"){const ta=document.getElementById(t.dataset.f||"hw_"+id);const v=(ta&&ta.value.trim())||(P(id).hw.slice(-1)[0]||{}).t;if(v){stopAll();await say(v)}else toast("쓴 문장이 없어요")}
+ else if(a==="share"){const msg="영국식·미국식 발음으로 매일 3패턴씩 익히는 생활 영어 앱이에요.\nhttps://rootlab-kjs.github.io/englife/";navigator.clipboard.writeText(msg).then(()=>toast("링크가 복사됐어요. 카톡에 붙여 넣으세요")).catch(()=>toast("복사하지 못했어요. 아래 주소를 길게 눌러 복사하세요"))}
+ else if(a==="bk"){const name="영어공부_백업_"+today()+".json";if(!dl){toast("이 화면에선 파일 저장이 안 돼요. '백업 내용 복사'를 써 주세요");return}
+  dl.save({filename:name,data:new Blob([backupText()],{type:"application/json"})}).then(()=>{markBk();toast("백업 저장됐어요")}).catch(()=>toast("저장이 취소됐어요"))}
+ else if(a==="bkcopy"){navigator.clipboard.writeText(backupText()).then(()=>{markBk();toast("복사됐어요. 메모 앱 등에 붙여 넣어 보관하세요")}).catch(()=>toast("복사하지 못했어요"))}
+ else if(a==="rs"){const f=document.getElementById("rsfile");if(f)f.click()}
+ else if(a==="ics"){if(!dl){toast("이 화면에선 파일 저장이 안 돼요. Chrome이나 바탕화면 아이콘으로 열어 주세요");return}
+  dl.save({filename:"영어공부_알림.ics",data:new Blob([buildIcs()],{type:"text/calendar"})}).then(()=>toast("저장됐어요. 다운로드 폴더에서 열어 주세요")).catch(()=>toast("저장이 취소됐어요"))}
+ else if(a==="chk"){const p=P(id),h=p.hw.find(q=>q.t===t.dataset.t&&!q.ko);if(!sample){toast("지금은 해석·첨삭을 쓸 수 없어요. 문장은 저장돼 있어요");return}if(h)checkHw(id,h)}
+ else if(a==="playall"){const sc=t.dataset.scope;let list=[];const s=setFor(vd())||[];
+  if(sc.startsWith("week"))list=weekItems().flatMap(exs);else if(sc.startsWith("today"))list=s.flatMap(exs);else if(sc==="known")list=allItems().filter(x=>P(x.id).k).flatMap(exs);else if(sc==="cat")list=everyItem().filter(x=>x.cat===listCat).flatMap(exs);else list=allItems().flatMap(exs);
+  if(!list.length){toast("들을 문장이 없어요");return}playSeq(list,`${list.length}문장 재생 중`,sc.endsWith("3")?3:1)}
+});
+document.addEventListener("keydown",e=>{const t=e.target;if(e.key==="Enter"&&t&&t.id&&t.id.startsWith("qa_")){e.preventDefault();qCheck(t.dataset.id,+t.dataset.j)}});
+document.addEventListener("input",e=>{if(e.target.classList&&e.target.classList.contains("rateR")){rate=+e.target.value;document.querySelectorAll(".rateR").forEach(r=>{if(r!==e.target)r.value=rate});document.querySelectorAll(".rateV").forEach(v=>v.textContent=rate.toFixed(2)+"x")}});
+document.addEventListener("change",e=>{if(e.target.classList&&e.target.classList.contains("rateR")){lsSave();return}if(e.target.id==="rsfile"&&e.target.files&&e.target.files[0]){e.target.files[0].text().then(restore);e.target.value="";return}const m=/^al(\d)$/.exec(e.target.id||"");if(m&&e.target.value){alarmT[+m[1]]=e.target.value;lsSave()}if(e.target.id==="voice"){voiceName=e.target.value;lsSave()}if(e.target.id==="rate"){rate=+e.target.value;lsSave();render()}});
+
+/* ---------- boot ---------- */
+lsLoad();render();
+let lastSlot=curSlot(),lastDay=today();
+function autoSlot(){const cs=curSlot(),td=today();const typing=document.activeElement&&/^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName);
+ if(td!==lastDay){lastDay=td;lastSlot=cs;viewDay=null;if(tab==="today"&&!typing){slot=cs;stopAll();render();scrollTo(0,0)}else render();return}
+ if(cs!==lastSlot){lastSlot=cs;if(tab==="today"&&!viewDay&&!typing&&!playing&&!micF){slot=cs;render();scrollTo(0,0);toast(SLOTS[cs][0]+"시 "+SLOTS[cs][1]+" 학습으로 넘어왔어요")}}}
+setInterval(autoSlot,30000);
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"){const cs=curSlot();if(tab==="today"&&!viewDay&&slot!==cs&&cs!==lastSlot){lastSlot=cs;slot=cs;render();scrollTo(0,0)}autoSlot()}});
+fetch("patterns.json").then(r=>r.json()).then(d=>{if(Array.isArray(d)){CURF=d;render()}}).catch(()=>toast("패턴 데이터를 불러오지 못했어요. 새로고침해 주세요"));
+(async()=>{try{
+ const C=window.claude;if(!C||!C.use)return;
+ C.use("tts").then(x=>{tts=x}).catch(()=>{});
+ C.use("downloads").then(x=>{dl=x}).catch(()=>{});
+ C.use("dictation").then(x=>{if(!x)return;dict=x;
+  x.onPartial(({text})=>{micText(text)});
+  x.onFinal(({text})=>{micText(text);const ta=micF&&document.getElementById(micF);if(ta)micBase=ta.value.replace(/\s+$/,"")});
+  x.onState(({state})=>{if(state!=="listening"){const f=micF;micF=null;if(f&&f.startsWith("qa_")){const el=document.getElementById(f);if(el&&el.value.trim())qCheck(el.dataset.id,+el.dataset.j)}}setMic()});
+  document.body.classList.remove("nomic")}).catch(()=>{});
+ C.use("sample").then(x=>{sample=x;if(x)render()}).catch(()=>{});
+ const [d,u]=await Promise.all([C.use("db"),C.use("user")]);
+ if(!d||!u)return;uid=await u.id();if(!uid)return;db=d;
+ const timer=setTimeout(()=>toast("계정 기록을 불러오지 못했어요. 기기 기록으로 표시 중"),10000);
+ const snap=await db.collection(base()).get();clearTimeout(timer);
+ const local={prog:JSON.parse(JSON.stringify(prog)),gen:JSON.parse(JSON.stringify(gen))};
+ snap.docs.forEach(s=>{const v=s.data();if(!v||!v.key)return;
+  if(v.key.startsWith("p_"))prog[v.key.slice(2)]={k:v.k||0,r:v.r||0,l:v.l||"",hw:Array.isArray(v.hw)?v.hw.slice():[]};
+  else if(v.key.startsWith("g_")&&Array.isArray(v.items))gen[v.day]=v.items.map(x=>Object.assign({},x,{ex:(x.ex||[]).map(e=>e.slice())}))});
+ if(!snap.metadata||!snap.metadata.fromCache){
+  for(const k in local.prog){const remote=snap.docs.some(s=>(s.data()||{}).key==="p_"+k);if(!remote&&(local.prog[k].k||local.prog[k].hw.length)){prog[k]=local.prog[k];saveP(k)}}
+  for(const k in local.gen){if(!snap.docs.some(s=>(s.data()||{}).key==="g_"+k)){gen[k]=local.gen[k];put("g_"+k,{day:+k,items:gen[k]})}}
+ }
+ lsSave();render();
+}catch(e){}})();
+}
+</script>
+</body>
+</html>
