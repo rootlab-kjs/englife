@@ -2,10 +2,10 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>생활영어</title>
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#dc241f">
+<meta name="theme-color" content="#0b0b0d">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="claude:search" content="하루 세 개씩 자주 쓰는 영국식 서술어 패턴과 생활 문장을 익히는 모바일 학습 페이지. 문장마다 원어민 발음 듣기, 천천히 듣기, 3회 반복 듣기, 한국어 해설과 응용 패턴, 숙제 작성과 복습 기록이 있다. 지하철 노선도처럼 9시, 13시, 17시, 22시 학습 정거장이 이어진 화면. 영어 회화 일일 학습 앱, 플래시카드 복습장.">
@@ -100,7 +100,7 @@ header p{margin:0;opacity:.9;font-size:13px}
 /* bottom nav: dark, no red */
 html body nav{background:#0b0b0d;border-top:1px solid #26262b}
 html body nav button{color:#8a8a92}
-html body nav button.on{color:#fff;box-shadow:inset 0 3px 0 #fff}
+html body nav button.on{color:var(--red);box-shadow:inset 0 3px 0 var(--red)}
 /* tablet (Fold inner screen, iPad) */
 @media (min-width:700px) and (max-width:1023px){
  main,header .in,nav .in{max-width:none}
@@ -337,6 +337,10 @@ main .mic{height:36px!important;min-height:36px!important}
  .sc:not(:has(> .scL)):has(> .rvb) > :not(.rvb){grid-column:1/-1}
 }
 @media (min-width:1024px){.sc:not(:has(> .scL)):has(> .rvb){grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+html{background:#0b0b0d}
+html body nav{padding-bottom:env(safe-area-inset-bottom)}
+main{padding-bottom:calc(110px + env(safe-area-inset-bottom))!important}
 </style>
 <div id="bar"><span id="barTxt">재생 중</span><button data-act="stop">정지</button></div>
 <nav><div class="in">
@@ -419,7 +423,7 @@ const CAT_OF=["일상·생활", "감정·상태", "감정·상태", "약속·제
 const BANK=RAW.map((r,i)=>({cat:CAT_OF[i],id:"b"+i,pat:r[0],mean:r[1],core:r[2],use:r[3],ex:r[4],pron:r[5],us:US_PRON[i]||"",usn:US_NOTE[i]||"",pts:r[6],hw:r[7],en:r[4][0][0],ko:r[4][0][1]}));
 const BDAYS=Math.floor(BANK.length/3);
 const START=new Date(2026,11,12);
-const SLOTS=[["09","아침"],["13","점심"],["17","저녁"],["22","복습"]];
+const SLOTS=[["09","아침"],["13","점심"],["17","저녁"],["22","복습"]];const SLB=["아침 9시","점심 1시","저녁 5시","복습 10시"];
 const IV=[1,2,4,7,15,30];
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -470,16 +474,16 @@ async function playSeq(texts,label,rep){stopAll();playing=true;$("#bar").classLi
  playing=false;$("#bar").style.display="none"}
 
 /* ---------- views ---------- */
-function tube(){const n=vd(),s=setFor(n)||[],dk=ymd(vDate());if(isRev()){$("#tube").innerHTML=`<button class="stop on" data-slot="3" aria-label="주말 복습"><i>주말 복습 · 이번 주 패턴</i><small></small></button>`;$("#tube").style.gridTemplateColumns="1fr";$("#tube").classList.add("one1")}else{$("#tube").style.gridTemplateColumns="";$("#tube").classList.remove("one1");$("#tube").innerHTML=SLOTS.map((x,i)=>{const done=i<3?(s[i]&&P(s[i].id).hw.some(h=>h.d===dk)):false;return `<button class="stop${i===slot&&tab==="today"?" on":""}${done?" done":""}" data-slot="${i}" aria-label="${x[0]}시 ${x[1]}"><i>${x[0]}시 ${x[1]}</i><small></small></button>`}).join("")};
+function tube(){const n=vd(),s=setFor(n)||[],dk=ymd(vDate());if(0){$("#tube").innerHTML=`<button class="stop on" data-slot="3" aria-label="주말 복습"><i>주말 복습 · 이번 주 패턴</i><small></small></button>`;$("#tube").style.gridTemplateColumns="1fr";$("#tube").classList.add("one1")}else{$("#tube").style.gridTemplateColumns="";$("#tube").classList.remove("one1");$("#tube").innerHTML=SLOTS.map((x,i)=>{const done=i<3?(s[i]&&P(s[i].id).hw.some(h=>h.d===dk)):false;return `<button class="stop${i===slot&&tab==="today"?" on":""}${done?" done":""}" data-slot="${i}" aria-label="${SLB[i]}"><i>${SLB[i]}</i><small></small></button>`}).join("")};
  $("#sub").textContent=`${isRev()?"주말 복습":"Day "+n} · ${fmt(vDate())}`}
 
 function prn(x,j){const g=(x.pron||"").split(" / ")[j]||"",u=(x.us||"").split(" / ")[j]||"";return (g?`<p class="prn"><i>영국</i>${esc(g)}</p>`:"")+(u?`<p class="prn us"><i>미국</i>${esc(u)}</p>`:"")}
 function speedRow(){return `<div class="spd"><span>느리게</span><input type="range" class="rateR" min="0.6" max="1.4" step="0.05" value="${rate}" aria-label="듣기 속도"><span>빠르게</span><b class="rateV">${rate.toFixed(2)}x</b></div>`}
 function chunkHTML(x){const c=x.ch||x.en;return c.split("/").map(p=>esc(p.trim()).replace(/\*([^*]+)\*/g,"<b>$1</b>")).join(' <span class="sl">/</span> ')}
 function chunkList(x){const c=x.ch||x.en;return c.split("/").map(p=>p.replace(/\*/g,"").trim()).filter(Boolean)}
-function sentenceCard(x,i){const p=P(x.id);const mine=p.hw.slice().reverse();const ex=x.ex||[];
+function sentenceCard(x,i,lb){const p=P(x.id);const mine=p.hw.slice().reverse();const ex=x.ex||[];
  return `<section class="card sc"><div class="scL">
-<p class="eyb"><b>${SLOTS[i][0]}시 ${SLOTS[i][1]} · 오늘의 패턴</b><span>Day ${vd()}</span>${x.cat?`<span class="tag">${esc(x.cat)}</span>`:""}</p>
+<p class="eyb"><b>${lb||SLB[i]+" · 오늘의 패턴"}</b><span>Day ${x.day||vd()}</span>${x.cat?`<span class="tag">${esc(x.cat)}</span>`:""}</p>
 <p class="big en">${esc(x.pat||x.en)}</p>
 <p class="ko">${esc(x.mean||x.ko)}</p>
 <div class="idm"><p class="lab">핵심 구조</p><b class="en">${esc(x.core||"")}</b><span>${esc(x.use||"")}</span></div>
@@ -501,19 +505,20 @@ const exs=x=>(x.ex||[]).map(e=>e[0]);
 let pend={};
 function weekItems(){const e=vDate(),b=new Date(e);b.setDate(b.getDate()-6);const out=[];for(let k=1;k<=vd();k++){const d=dateOf(k);if(d>=b&&d<=e){const st=setFor(k);if(st)st.forEach(x=>out.push(Object.assign({day:k},x)))}}return out}
 function vToday(){const n=vd();
- if(isRev()){const w=weekItems(),d=allItems().filter(x=>due(x.id));
+ if(isRev()&&slot===3){const w=weekItems(),d=allItems().filter(x=>due(x.id));
   return `<section class="card sc"><p class="lab">주말 복습 · ${fmt(vDate())}</p><p class="big">이번 주 ${w.length}패턴</p>${speedRow()}
 <div class="row" style="margin-bottom:8px"><button class="pri" data-act="playall" data-scope="week">▶ 연속 듣기</button><button class="sec" data-act="playall" data-scope="week3">각 3번씩</button></div>
-${w.map(x=>rvBlock(x,"wk",false)).join("")||"<p>이번 주에 배운 패턴이 없어요.</p>"}</section>
+${w.length?"":"<p>이번 주에 배운 패턴이 없어요.</p>"}</section>
+${w.map((x,j)=>sentenceCard(x,j%3,"주말 복습 · "+fmt(dateOf(x.day)))).join("")}
 <section class="card sc"><p class="lab">복습할 차례인 패턴</p>${d.length?d.map(x=>rvBlock(x,"rd",true)).join(""):"<p style='margin:0'>지금은 없어요.</p>"}</section>`}
  const s=setFor(n);
  if(!s)return `<section class="card"><p class="note">패턴 불러오는 중…</p></section>`;
  if(slot<3)return sentenceCard(s[slot],slot);
  const d=allItems().filter(x=>due(x.id));
- return `<section class="card sc"><p class="lab">22시 복습 · Day ${n}</p><p class="big">오늘의 3패턴</p>${speedRow()}
+ return `<section class="card sc"><p class="lab">복습 10시 · Day ${n}</p><p class="big">오늘의 3패턴</p>${speedRow()}
 <div class="row" style="margin-bottom:8px"><button class="pri" data-act="playall" data-scope="today">▶ 연속 듣기</button><button class="sec" data-act="playall" data-scope="today3">각 3번씩</button></div>
 ${s.map(x=>rvBlock(x,"rt",false)).join("")}
-<p class="note">숙제 완료 ${s.filter(x=>P(x.id).hw.some(h=>h.d===today())).length} / 3 · 안 한 숙제는 위 09·13·17시 버튼을 눌러 작성</p></section>
+<p class="note">숙제 완료 ${s.filter(x=>P(x.id).hw.some(h=>h.d===today())).length} / 3 · 안 한 숙제는 위 아침·점심·저녁 버튼을 눌러 작성</p></section>
 <section class="card sc"><p class="lab">오늘 복습할 패턴</p>${d.length?d.map(x=>rvBlock(x,"rd",true)).join(""):`<p style="margin:0">오늘 복습할 패턴이 없어요. '외웠어요'를 누른 패턴이 1·2·4·7·15·30일 간격으로 돌아와요.</p>`}</section>`}
 
 function itemRow(x){const p=P(x.id);return `<div class="item"><span class="dot${p.k?" k":""}"></span><div class="t"><b>${esc(x.pat||x.en)}</b><span>${esc(x.mean||x.ko)}</span><span class="en" style="display:block">${esc(x.en)}</span></div><button data-act="playex" data-id="${x.id}" aria-label="예문 듣기">▶</button></div>`}
