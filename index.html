@@ -363,7 +363,7 @@ if(!window.claude){(function(){
  const d=mkDict();
  window.claude={use:async n=>n==="dictation"?d:n==="downloads"?dl:null};
 })()}
-if("serviceWorker" in navigator&&location.protocol==="https:")addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+if("serviceWorker" in navigator&&location.protocol==="https:")addEventListener("load",()=>navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update();document.addEventListener("visibilitychange",()=>{if(!document.hidden)r.update()})}).catch(()=>{}));
 </script>
 <script>
 {
