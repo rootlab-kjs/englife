@@ -25,6 +25,23 @@ main{max-width:640px;margin:0 auto;padding:0 8px 110px}
 </style>
 </head>
 <body class="nomic">
+<div id="inapp" style="display:none;position:sticky;top:0;z-index:50;background:#dc241f;color:#fff;padding:10px 14px;font-size:15px;line-height:1.45">
+<b>이 화면(앱 안 브라우저)에선 영어 음성과 마이크가 안 돼요.</b><br>Chrome에서 열면 모두 됩니다.
+<div style="display:flex;gap:8px;margin-top:8px"><a id="openChrome" href="#" style="flex:1;text-align:center;background:#fff;color:#dc241f;border-radius:10px;padding:9px 0;font-weight:700;text-decoration:none">Chrome으로 열기</a><button id="copyUrl" style="flex:1;background:transparent;color:#fff;border:1px solid #fff;border-radius:10px;padding:9px 0;font-size:15px">주소 복사</button></div></div>
+<script>
+(function(){const ua=navigator.userAgent,U=location.href,isAnd=/Android/i.test(ua);
+ const inApp=/KAKAOTALK|NAVER|Instagram|FBAN|FBAV|Line\/|DaumApps|everytimeApp|SamsungBrowser\/[0-9.]+ .*wv|; wv\)/i.test(ua);
+ const noTTS=!(!!window.speechSynthesis);
+ if(/KAKAOTALK/i.test(ua)){location.href="kakaotalk://web/openExternal?url="+encodeURIComponent(U)}
+ if(!(inApp||noTTS))return;
+ const show=()=>{const b=document.getElementById("inapp");if(!b)return;b.style.display="block";
+  const a=document.getElementById("openChrome");
+  if(isAnd)a.href="intent://"+U.replace(/^https?:\/\//,"")+"#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url="+encodeURIComponent(U)+";end";
+  else{a.href=U;a.target="_blank";a.textContent="Safari로 열기";b.querySelector("b").nextSibling.nextSibling.textContent="Safari나 Chrome에서 열면 모두 됩니다."}
+  document.getElementById("copyUrl").onclick=()=>{(navigator.clipboard?navigator.clipboard.writeText(U):Promise.reject()).then(()=>alert("주소가 복사됐어요. Chrome 주소창에 붙여 넣으세요")).catch(()=>prompt("이 주소를 복사해 Chrome에 붙여 넣으세요",U))}};
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",show);else show()})();
+</script>
+
 <style>
 header{background:var(--red);color:#fff;position:sticky;top:0;z-index:4;box-shadow:0 2px 8px rgba(0,0,0,.15)}
 header .in{max-width:640px;margin:0 auto;padding:8px 16px 8px}
@@ -373,12 +390,12 @@ function due(id){const p=prog[id];if(!p||!p.k)return false;if(!p.l)return true;c
 
 /* ---------- speech ---------- */
 let gb=[],us=[];
-function loadVoices(){if(!("speechSynthesis" in window))return;const v=speechSynthesis.getVoices();gb=v.filter(x=>/en[-_]GB/i.test(x.lang));us=v.filter(x=>/en[-_]US/i.test(x.lang));if(tab==="log")render()}
-if("speechSynthesis" in window){loadVoices();speechSynthesis.onvoiceschanged=loadVoices}
+function loadVoices(){if(!(!!window.speechSynthesis))return;const v=speechSynthesis.getVoices();gb=v.filter(x=>/en[-_]GB/i.test(x.lang));us=v.filter(x=>/en[-_]US/i.test(x.lang));if(tab==="log")render()}
+if(!!window.speechSynthesis){loadVoices();speechSynthesis.onvoiceschanged=loadVoices}
 function pickVoice(){return gb.find(v=>v.name===voiceName)||gb.find(v=>/female|Google UK English Female/i.test(v.name))||gb[0]||null}
 function wsSpeak(text,r,ac){return new Promise(res=>{const u=new SpeechSynthesisUtterance(text);u.lang=ac==="US"?"en-US":"en-GB";const v=ac==="US"?(us.find(x=>/Google US English/i.test(x.name))||us[0]):pickVoice();if(v)u.voice=v;u.rate=r;u.onend=res;u.onerror=res;speechSynthesis.speak(u)})}
 async function ttsSpeak(text,r,ac){try{await tts.speak(text,{language:ac==="US"?"en-US":"en-GB",rate:Math.max(.7,r)})}catch(e){if(e&&e.code==="viewer_stopped")throw e;try{await tts.speak(text,{language:"en",rate:Math.max(.7,r)})}catch(e2){}}}
-async function say(text,r,ac){r=r||rate;const has=ac==="US"?us.length:gb.length;if("speechSynthesis" in window&&has)return wsSpeak(text,r,ac);if(tts)return ttsSpeak(text,r,ac);if("speechSynthesis" in window)return wsSpeak(text,r,ac);toast("이 화면에서는 음성이 지원되지 않아요. Chrome에서 열어 주세요.")}
+async function say(text,r,ac){r=r||rate;const has=ac==="US"?us.length:gb.length;if(!!window.speechSynthesis&&has)return wsSpeak(text,r,ac);if(tts)return ttsSpeak(text,r,ac);if(!!window.speechSynthesis)return wsSpeak(text,r,ac);{const b=document.getElementById("inapp");if(b)b.style.display="block";scrollTo(0,0);toast("이 화면에서는 음성이 지원되지 않아요. 위의 Chrome으로 열기를 눌러 주세요")}}
 function stopAll(){playing=false;try{speechSynthesis.cancel()}catch(e){}try{tts&&tts.stop()}catch(e){}$("#bar").style.display="none"}
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 async function playSeq(texts,label,rep){stopAll();playing=true;$("#bar").classList.remove("msg");$("#barTxt").textContent=label;$("#bar").style.display="flex";
