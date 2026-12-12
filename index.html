@@ -13,7 +13,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@500;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#111214);--ink:light-dark(#151515,#f1f1f1);--mut:light-dark(#5d5d63,#a9a9b2);--line:light-dark(#e6e6ea,#2a2b30);--card:light-dark(#f5f5f7,#1b1c20);--red:#dc241f;--acc:light-dark(#9a6b00,#ffd24a);--blue:light-dark(#0019a8,#6f86ff);--ok:light-dark(#00782a,#3ccf6a)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
 .en{font-family:"Albert Sans","Noto Sans KR",sans-serif}
@@ -57,6 +57,21 @@ header p{margin:0;opacity:.9;font-size:13px}
 .stop.on i{background:#fff;color:var(--red)}
 .stop.done i::before{content:"✓";font-weight:800;margin-right:3px}
 .stop small{display:none}
+
+@media (min-width:1024px){
+ main,header .in,nav .in{max-width:none}
+ main{padding:0 32px 110px}
+ header .in{padding:10px 32px}
+ nav .in{padding:0 32px}
+ .sc:has(> .scL){display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:0 48px;align-items:start;padding:22px 28px}
+ .scR{padding-top:4px}
+ .scR .tip{margin-top:0}
+ .rvw > .card,main[data-tab=list] > section.card:has(> .rvb){display:grid;grid-template-columns:repeat(auto-fill,minmax(440px,1fr));gap:0 32px;align-items:start;padding:18px 24px}
+ .rvw > .card > :not(.qz):not(.rvb),main[data-tab=list] > section.card > :not(.rvb){grid-column:1/-1}
+ main[data-tab=log]{display:grid;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));gap:0 20px;align-items:start}
+ main[data-tab=log] > :not(section){grid-column:1/-1}
+}
+@media (min-width:1600px){.sc:has(> .scL){grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}}
 </style>
 <header><div class="in">
 <div class="hrow"><h1>생활 영어 3문장</h1>
@@ -119,7 +134,7 @@ main .card .exbtn button[data-act="rep"][data-act="rep"]:not(.x1):not(.x2):not(.
 .eyb{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 4px;font-size:14px}
 .eyb b{color:var(--red);font-weight:800}
 :root[data-theme=dark] .eyb b{color:#ff5a52}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .eyb b{color:#ff5a52}}
+.eyb b{color:#ff5a52}
 .eyb span:not(.tag){color:var(--mut);font-size:13px}
 .kbtn{width:100%;margin-top:12px;height:40px!important;min-height:40px!important;font-size:15px!important}
 .rvtop{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:14px 0 4px}
@@ -411,14 +426,14 @@ function speedRow(){return `<div class="spd"><span>느리게</span><input type="
 function chunkHTML(x){const c=x.ch||x.en;return c.split("/").map(p=>esc(p.trim()).replace(/\*([^*]+)\*/g,"<b>$1</b>")).join(' <span class="sl">/</span> ')}
 function chunkList(x){const c=x.ch||x.en;return c.split("/").map(p=>p.replace(/\*/g,"").trim()).filter(Boolean)}
 function sentenceCard(x,i){const p=P(x.id);const mine=p.hw.slice().reverse();const ex=x.ex||[];
- return `<section class="card sc">
+ return `<section class="card sc"><div class="scL">
 <p class="eyb"><b>${SLOTS[i][0]}시 ${SLOTS[i][1]} · 오늘의 패턴</b><span>Day ${vd()}</span>${x.cat?`<span class="tag">${esc(x.cat)}</span>`:""}</p>
 <p class="big en">${esc(x.pat||x.en)}</p>
 <p class="ko">${esc(x.mean||x.ko)}</p>
 <div class="idm"><p class="lab">핵심 구조</p><b class="en">${esc(x.core||"")}</b><span>${esc(x.use||"")}</span></div>
 <p class="lab" style="margin-top:18px">실전 예문 & 뜻</p>${speedRow()}
 ${ex.map((e,j)=>`<div class="exb exr"><div class="ext"><p class="lab">예문 ${j+1}</p><b class="en">${esc(e[0])}</b><span>${esc(e[1])}</span>${prn(x,j)}</div><div class="exbtn"><button class="sec gbt" data-act="play" data-t="${esc(e[0])}">영국</button><button class="sec ust" data-act="play" data-a="US" data-t="${esc(e[0])}">미국</button><button class="sec" data-act="rep" data-t="${esc(e[0])}">반복</button></div></div>`).join("")}
-<div class="tip"><p class="lab">원어민 발음 & 포인트</p>
+</div><div class="scR"><div class="tip"><p class="lab">원어민 발음 & 포인트</p>
 ${x.usn?`<p class="note" style="margin:6px 0 0">표현 차이: ${esc(x.usn)}</p>`:""}<p class="note" style="margin:6px 0 0">큰 차이: 영국식은 r을 굴리지 않고 t를 살리거나 끊음, 미국식은 r을 굴리고 모음 사이 t를 ㄹ처럼(water → 워러) 발음해요.</p>
 <ol class="steps">${(x.pts||[]).map((t,k)=>`<li><b>포인트 ${k+1}</b> ${esc(t)}</li>`).join("")}</ol>
 <p class="note">따라 하기: ① 천천히 듣고 한글 발음 보며 따라 말하기 → ② 3번 반복에 겹쳐 말하기(섀도잉) → ③ 화면 안 보고 말하기</p></div>
@@ -427,6 +442,7 @@ ${x.usn?`<p class="note" style="margin:6px 0 0">표현 차이: ${esc(x.usn)}</p>
 <div class="tw"><textarea id="hw_${x.id}" placeholder="같은 패턴으로 영어 문장을 직접 써 보세요"></textarea></div>
 <div class="row hwr" style="margin-top:8px"><button class="pri" data-act="savehw" data-id="${x.id}">숙제 저장</button><button class="sec" data-act="playhw" data-id="${x.id}">내 문장 듣기</button><button class="sec mic mo" data-act="mic" data-f="hw_${x.id}" aria-label="말로 입력"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span>말로 입력</span></button></div>
 ${mine.length?`<p class="hwcap">내가 쓴 문장 · 해석·첨삭</p><ul class="hwlist">${mine.map(h=>hwItem(h,x)).join("")}</ul>`:""}</div>
+</div>
 </section>`}
 const exs=x=>(x.ex||[]).map(e=>e[0]);
 
@@ -568,7 +584,7 @@ function vLog(){const all=allItems();const hws=[];all.forEach(x=>P(x.id).hw.forE
 <section class="card"><p class="lab">폰 바탕화면에 설치</p><ol class="steps"><li>Chrome에서 이 페이지 주소를 엽니다.</li><li>오른쪽 위 ⋮ 메뉴 → 홈 화면에 추가 → 설치.</li><li>바탕화면의 생활영어 아이콘으로 열면 앱처럼 전체 화면으로 열려요. 기록은 이 폰에 저장되니 가끔 백업해 두세요.</li></ol></section>
 `}
 
-function render(){tube();$("#app").innerHTML=(tab==="today"&&needBk()?`<div class="back"><span>${db?"":"기록이 이 기기에만 저장 중이에요. "}일주일에 한 번 기록을 백업해 두세요.</span><button data-tab="log">백업</button></div>`:"")+(tab==="today"?((viewDay&&viewDay!==today()?`<div class="back"><span>${fmt(vDate())} 보는 중</span><button data-act="gotoday">오늘로</button></div>`:"")+vToday()):tab==="review"?vReview():tab==="list"?vList():vLog());
+function render(){tube();$("#app").dataset.tab=tab;$("#app").innerHTML=(tab==="today"&&needBk()?`<div class="back"><span>${db?"":"기록이 이 기기에만 저장 중이에요. "}일주일에 한 번 기록을 백업해 두세요.</span><button data-tab="log">백업</button></div>`:"")+(tab==="today"?((viewDay&&viewDay!==today()?`<div class="back"><span>${fmt(vDate())} 보는 중</span><button data-act="gotoday">오늘로</button></div>`:"")+vToday()):tab==="review"?vReview():tab==="list"?vList():vLog());
  document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.tab===tab));document.body.classList.toggle("nomic",!dict);setMic()}
 
 function setMic(){document.querySelectorAll(".mic").forEach(b=>{const on=b.dataset.f===micF;b.classList.toggle("on",on);b.querySelector("span").textContent=b.dataset.f.startsWith("qa_")?"":(on?"듣는 중… 눌러서 끝":"말로 입력")})}
