@@ -66,12 +66,36 @@ header p{margin:0;opacity:.9;font-size:13px}
  .sc:has(> .scL){display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:0 48px;align-items:start;padding:22px 28px}
  .scR{padding-top:4px}
  .scR .tip{margin-top:0}
- .rvw > .card,main[data-tab=list] > section.card:has(> .rvb){display:grid;grid-template-columns:repeat(auto-fill,minmax(440px,1fr));gap:0 32px;align-items:start;padding:18px 24px}
- .rvw > .card > :not(.qz):not(.rvb),main[data-tab=list] > section.card > :not(.rvb){grid-column:1/-1}
+ .rvw > .card{display:grid;grid-template-columns:repeat(auto-fill,minmax(440px,1fr));gap:0 32px;align-items:start;padding:18px 24px}
+ .rvw > .card > :not(.qz){grid-column:1/-1}
  main[data-tab=log]{display:grid;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));gap:0 20px;align-items:start}
  main[data-tab=log] > :not(section){grid-column:1/-1}
 }
 @media (min-width:1600px){.sc:has(> .scL){grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}}
+
+/* time slot block menu */
+.tube{gap:6px;margin:8px 0 2px}
+.tube::before{display:none}
+.stop{min-height:40px}
+.stop i{width:100%;min-width:0;height:40px;border-radius:10px;border:0;background:rgba(255,255,255,.18);font-size:14px}
+.stop:hover i{background:rgba(255,255,255,.28)}
+.stop.on i{background:#fff;color:var(--red)}
+/* list: day groups as separate cards */
+.dayg{margin-top:16px}
+.dayg > .lab{margin:0 0 8px}
+.dgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.dgrid > .lit{margin-top:0;padding:14px 12px}
+.lit > .rvb{border-top:0;padding-top:0}
+.lit .dl{margin:0 0 6px;color:var(--mut)}
+@media (min-width:1024px){
+ .stop i{height:44px;font-size:15px}
+ .lhead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+ .lhead .lcal > .card{margin-top:10px}
+ .lctl{background:var(--card);border-radius:14px;padding:14px 18px;margin-top:10px}
+ .lctl .spd{margin-top:0}
+ .dgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+ .dgrid > .lit{padding:18px 20px}
+}
 </style>
 <header><div class="in">
 <div class="hrow"><h1>생활 영어 3문장</h1>
@@ -551,12 +575,12 @@ function vCal(){const t=new Date();if(calY===null){calY=t.getFullYear();calM=t.g
 function everyItem(){const out=[],seen={};for(let d=1;d<=Math.max(TOTAL_LESSONS(),dayNum());d++){const st=setFor(d);if(st)st.forEach(x=>{if(!seen[x.id]){seen[x.id]=1;out.push(Object.assign({day:d},x))}})}return out}
 function vList(){const all=allItems(),every=everyItem();const tn=dayNum();
  const chips=`<div class="chips"><button class="chip${listCat?"":" on"}" data-cat="">날짜순</button>${CATS.map(c=>`<button class="chip${listCat===c?" on":""}" data-cat="${c}">${c} ${every.filter(x=>x.cat===c).length}</button>`).join("")}</div>`;
- const head=`${vCal()}${speedRow()}<h2 style="margin-top:14px">배운 패턴 ${all.length}개 · 예문 ${all.reduce((n,x)=>n+(x.ex||[]).length,0)}개</h2><p class="note" style="margin:2px 0 8px">전체 보유 ${every.length}패턴 · 예문 ${every.reduce((n,x)=>n+(x.ex||[]).length,0)}개</p>${chips}`;
+ const head=btns=>`<div class="lhead"><div class="lcal">${vCal()}</div><div class="lctl">${speedRow()}<h2 style="margin-top:14px">배운 패턴 ${all.length}개 · 예문 ${all.reduce((n,x)=>n+(x.ex||[]).length,0)}개</h2><p class="note" style="margin:2px 0 8px">전체 보유 ${every.length}패턴 · 예문 ${every.reduce((n,x)=>n+(x.ex||[]).length,0)}개</p>${chips}${btns}</div></div>`;
  if(listCat){const L=every.filter(x=>x.cat===listCat);{const r=rng("L"+listSalt);for(let i=L.length-1;i>0;i--){const k=Math.floor(r()*(i+1));[L[i],L[k]]=[L[k],L[i]]}}const learned=L.filter(x=>x.day<=tn);
-  return head+`<div class="row" style="margin-top:8px"><button class="pri" data-act="playall" data-scope="cat">▶ 이 상황 연속 듣기</button><button class="sec" data-act="lshuf">순서 섞기</button></div><section class="card"><p class="lab">${esc(listCat)} · ${L.length}패턴 (배운 것 ${learned.length})</p>${L.map(x=>`<p class="lab" style="margin:12px 0 0">Day ${x.day} · ${fmt(dateOf(x.day))}${x.day>tn?" · 예정":""}</p>${listBlock(x)}`).join("")}</section>`}
+  return head(`<div class="row" style="margin-top:8px"><button class="pri" data-act="playall" data-scope="cat">▶ 이 상황 연속 듣기</button><button class="sec" data-act="lshuf">순서 섞기</button></div>`)+`<section class="dayg"><p class="lab">${esc(listCat)} · ${L.length}패턴 (배운 것 ${learned.length})</p><div class="dgrid">${L.map(x=>`<div class="card lit"><p class="lab dl">Day ${x.day} · ${fmt(dateOf(x.day))}${x.day>tn?" · 예정":""}</p>${listBlock(x)}</div>`).join("")}</div></section>`}
  const byDay={};all.forEach(x=>(byDay[x.day]=byDay[x.day]||[]).push(x));
- return head+`<div class="row" style="margin-top:8px"><button class="pri" data-act="playall" data-scope="all">▶ 전체 연속 듣기</button><button class="sec" data-act="playall" data-scope="all3">각 3번씩</button></div>
-${Object.keys(byDay).sort((a,b)=>b-a).map(d=>`<section class="card" id="day-${d}"><p class="lab">Day ${d} · ${fmt(dateOf(+d))}</p>${byDay[d].map(listBlock).join("")}</section>`).join("")}`}
+ return head(`<div class="row" style="margin-top:8px"><button class="pri" data-act="playall" data-scope="all">▶ 전체 연속 듣기</button><button class="sec" data-act="playall" data-scope="all3">각 3번씩</button></div>`)+`
+ ${Object.keys(byDay).sort((a,b)=>b-a).map(d=>`<section class="dayg" id="day-${d}"><p class="lab">Day ${d} · ${fmt(dateOf(+d))}</p><div class="dgrid">${byDay[d].map(x=>`<div class="card lit">${listBlock(x)}</div>`).join("")}</div></section>`).join("")}`}
 
 function vLog(){const all=allItems();const hws=[];all.forEach(x=>P(x.id).hw.forEach(h=>hws.push({h,x})));hws.sort((a,b)=>a.h.d<b.h.d?1:-1);
  const k=all.filter(x=>P(x.id).k).length;
