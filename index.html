@@ -96,6 +96,29 @@ header p{margin:0;opacity:.9;font-size:13px}
  .dgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
  .dgrid > .lit{padding:18px 20px}
 }
+
+/* bottom nav: dark, no red */
+html body nav{background:#0b0b0d;border-top:1px solid #26262b}
+html body nav button{color:#8a8a92}
+html body nav button.on{color:#fff;box-shadow:inset 0 3px 0 #fff}
+/* tablet (Fold inner screen, iPad) */
+@media (min-width:700px) and (max-width:1023px){
+ main,header .in,nav .in{max-width:none}
+ main{padding:0 20px 110px}
+ header .in{padding:8px 20px}
+ nav .in{padding:0 20px}
+ .rvw > .card{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px;align-items:start}
+ .rvw > .card > :not(.qz){grid-column:1/-1}
+ .dgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ main[data-tab=log]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px;align-items:start}
+ main[data-tab=log] > :not(section){grid-column:1/-1}
+}
+@media (min-width:820px) and (max-width:1023px){
+ .sc:has(> .scL){display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:0 28px;align-items:start}
+ .scR .tip{margin-top:0}
+ .lhead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+ .lctl{background:var(--card);border-radius:14px;padding:12px 14px;margin-top:10px}
+}
 </style>
 <header><div class="in">
 <div class="hrow"><h1>생활 영어 3문장</h1>
@@ -309,6 +332,11 @@ main .mic{height:36px!important;min-height:36px!important}
 .tw textarea{padding-bottom:50px!important}
 .card .one .pri{background:#1e7a46;border-color:#1e7a46}
 .card .ex .acb:not(.us){background:#1e7a46;border-color:#1e7a46}
+@media (min-width:700px){
+ .sc:not(:has(> .scL)):has(> .rvb){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;align-items:start}
+ .sc:not(:has(> .scL)):has(> .rvb) > :not(.rvb){grid-column:1/-1}
+}
+@media (min-width:1024px){.sc:not(:has(> .scL)):has(> .rvb){grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
 <div id="bar"><span id="barTxt">재생 중</span><button data-act="stop">정지</button></div>
 <nav><div class="in">
