@@ -439,7 +439,7 @@ const ymd=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+Stri
 const parse=s=>{const [y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
 const today=()=>ymd(new Date());
 const mid=d=>{const x=new Date(d);x.setHours(0,0,0,0);return x};
-const isLesson=d=>ymd(d)===ymd(START)||(d.getDay()>=1&&d.getDay()<=5);
+const isLesson=d=>mid(d)>=mid(START);
 const LC={};function lessonOn(d){const k=ymd(d);if(LC[k]!==undefined)return LC[k];let n=0;const c=new Date(START);const e=mid(d);while(c<=e){if(isLesson(c))n++;c.setDate(c.getDate()+1)}return LC[k]=Math.max(1,n)}
 const DL={};function dateOf(n){if(DL[n])return new Date(DL[n]);let k=0;const c=new Date(START);for(let i=0;i<4000;i++){if(isLesson(c)){k++;if(k===n)break}c.setDate(c.getDate()+1)}DL[n]=c.getTime();return new Date(c)}
 const dayNum=()=>lessonOn(new Date());
@@ -612,7 +612,7 @@ function vCal(){const t=new Date();if(calY===null){calY=t.getFullYear();calM=t.g
   cells+=`<button class="cd${s&&k3===s.length?" full":k3?" part":""}${cls}" data-date="${k}" aria-label="${fmt(dt)} 외움 ${k3}/3">${d}<small>${k3}/3${h?" ✎":""}</small></button>`}
  return `<section class="card"><div class="calh"><button data-cal="-1" aria-label="이전 달">‹</button><b>${calY}년 ${calM+1}월</b><button data-cal="1" aria-label="다음 달">›</button></div>
 <div class="cal"><i>월</i><i>화</i><i>수</i><i>목</i><i>금</i><i>토</i><i>일</i>${cells}</div>
-<p class="note">평일 = 새 패턴 3개(숫자 = 외운 수, ✎ = 숙제), 주말 = 복습. 진한 칸은 3개 모두 외운 날. 날짜를 누르면 그날로 이동해요.</p></section>`}
+<p class="note">매일 새 패턴 3개(숫자 = 외운 수, ✎ = 숙제). 진한 칸은 3개 모두 외운 날. 날짜를 누르면 그날로 이동해요.</p></section>`}
 function everyItem(){const out=[],seen={};for(let d=1;d<=Math.max(TOTAL_LESSONS(),dayNum());d++){const st=setFor(d);if(st)st.forEach(x=>{if(!seen[x.id]){seen[x.id]=1;out.push(Object.assign({day:d},x))}})}return out}
 function vList(){const all=allItems(),every=everyItem();const tn=dayNum();
  const chips=`<div class="chips"><button class="chip${listCat?"":" on"}" data-cat="">날짜순</button>${CATS.map(c=>`<button class="chip${listCat===c?" on":""}" data-cat="${c}">${c} ${every.filter(x=>x.cat===c).length}</button>`).join("")}</div>`;
