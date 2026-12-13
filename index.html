@@ -504,7 +504,7 @@ ${ex.map((e,j)=>`<div class="exb exr"><div class="ext"><p class="lab">예문 ${j
 </div><div class="scR"><div class="tip"><p class="lab">원어민 발음 & 포인트</p>
 ${x.usn?`<p class="note" style="margin:6px 0 0">표현 차이: ${esc(x.usn)}</p>`:""}<p class="note" style="margin:6px 0 0">큰 차이: 영국식은 r을 굴리지 않고 t를 살리거나 끊음, 미국식은 r을 굴리고 모음 사이 t를 ㄹ처럼(water → 워러) 발음해요.</p>
 <ol class="steps">${(x.pts||[]).map((t,k)=>`<li><b>포인트 ${k+1}</b> ${esc(t)}</li>`).join("")}</ol>
-<p class="note">따라 하기: ① 천천히 듣고 한글 발음 보며 따라 말하기 → ② 3번 반복에 겹쳐 말하기(섀도잉) → ③ 화면 안 보고 말하기</p></div>
+<p class="note">따라 하기: ① 천천히 듣고 한글 발음 보며 따라 말하기 → ② 반복 버튼(10번)에 겹쳐 말하기(섀도잉) → ③ 화면 안 보고 말하기</p></div>
 <button class="pri kbtn" data-act="known" data-id="${x.id}">${p.k?"✓ 외웠어요 (다시 누르면 취소)":"외웠어요"}</button>
 <div class="hwbox"><p class="lab">숙제: ${esc(x.hw)}</p>
 <div class="tw"><textarea id="hw_${x.id}" placeholder="같은 패턴으로 영어 문장을 직접 써 보세요"></textarea></div>
@@ -729,7 +729,7 @@ document.addEventListener("click",async e=>{const t=e.target.closest("button");i
   dict.start().catch(err=>{micF=null;setMic();toast(err&&err.code==="not_granted"?"마이크 권한이 꺼져 있어요":"마이크를 시작하지 못했어요")});setMic();return}
  if(a==="play"){stopAll();playing=true;await say(t.dataset.t,0,t.dataset.a);playing=false}
  else if(a==="slow"){stopAll();await say(t.dataset.t,Math.max(.6,rate*.7),t.dataset.a)}
- else if(a==="rep")playSeq([t.dataset.t],"5번 반복 중",5);
+ else if(a==="rep")playSeq([t.dataset.t],"10번 반복 중",10);
  else if(a==="playex"){const x=find(id);if(x)playSeq(exs(x),"예문 듣는 중",1)}
  else if(a==="stop")stopAll();
  else if(a==="known"){const p=P(id);p.k=p.k?0:1;p.r=0;p.l=today();saveP(id);render()}
