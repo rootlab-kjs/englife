@@ -227,6 +227,10 @@ main .dscroll .dchip.on{background:var(--ink)!important;color:var(--bg)!importan
 .back button{min-height:34px;background:var(--red);border-color:var(--red);color:#fff;font-size:14px}
 .calh{display:flex;align-items:center;justify-content:space-between}
 .calh b{font-size:17px}
+.calt{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.calt span{font-size:14px;font-weight:700;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+main .calt button.calb{width:auto!important;flex:none;padding:0 12px!important;font-size:14px}
+.calt+.calh{margin-top:8px}
 .calh button{width:40px;padding:0;font-size:20px}
 .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:8px;text-align:center}
 .cal i{font-style:normal;font-size:12px;color:var(--mut)}
@@ -544,22 +548,25 @@ let revDays=5,revMode="today",revDay=0,revCat="",revSalt=0;
 function rng(seed){let a=0;for(const c of seed)a=(a*31+c.charCodeAt(0))|0;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 function qStat(list){let t=0,o=0;list.forEach(x=>{const q=P(x.id).q||{};(x.ex||[]).forEach((e,j)=>{t++;if(q[j]&&q[j].ok)o++})});return [o,t]}
 let rcY=null,rcM=null;
+let calOpen={rv:0,ls:0};try{Object.assign(calOpen,JSON.parse(localStorage.getItem("eng3cal")||"{}"))}catch(e){}
+function calTop(k,label){const o=calOpen[k];return `<div class="calt"><span>${label}</span><button class="sec calb" data-calt="${k}" aria-expanded="${o?"true":"false"}">달력 ${o?"접기 ▴":"펼치기 ▾"}</button></div>`}
 function rCal(days,by){const t=new Date();if(rcY===null){rcY=t.getFullYear();rcM=t.getMonth()}
  const first=new Date(rcY,rcM,1),off=(first.getDay()+6)%7,dn=new Date(rcY,rcM+1,0).getDate(),tk=today();const set=new Set(days);
  let c="";for(let i=0;i<off;i++)c+=`<span></span>`;
  for(let d=1;d<=dn;d++){const dt=new Date(rcY,rcM,d),k=ymd(dt);const n=(dt>=START&&k<=tk&&isLesson(dt))?lessonOn(dt):0;
   if(!n||!set.has(n)){c+=`<span class="cd off">${d}</span>`;continue}
   const [o,tt]=qStat(by[n]);c+=`<button class="cd${tt&&o===tt?" full":o?" part":""}${k===tk?" now":""}${revDay===n?" sel":""}" data-rday="${n}">${d}<small>${o}/${tt}</small></button>`}
- return `<section class="card"><div class="calh"><button data-rcal="-1" aria-label="이전 달">‹</button><b>${rcY}년 ${rcM+1}월</b><button data-rcal="1" aria-label="다음 달">›</button></div>
+ const lbl=revDay?`Day ${revDay} · ${fmt(dateOf(revDay))}`:`최근 ${Math.min(revDays,days.length)}일`;
+ return `<section class="card">${calTop("rv",lbl)}${calOpen.rv?`<div class="calh"><button data-rcal="-1" aria-label="이전 달">‹</button><b>${rcY}년 ${rcM+1}월</b><button data-rcal="1" aria-label="다음 달">›</button></div>
 <div class="cal"><i>월</i><i>화</i><i>수</i><i>목</i><i>금</i><i>토</i><i>일</i>${c}</div>
-<div class="row" style="margin-top:8px"><button class="${!revDay?"pri":"sec"}" data-rday="0">최근 ${Math.min(revDays,days.length)}일 보기</button></div>
-<p class="note">숫자 아래 = 맞힌 예문 / 전체. 진한 칸은 다 맞힌 날. 날짜를 누르면 그날만 복습해요.</p></section>`}
+<p class="note">숫자 아래 = 맞힌 예문 / 전체. 진한 칸은 다 맞힌 날. 날짜를 누르면 그날만 복습해요.</p>`:""}
+<div class="row" style="margin-top:8px"><button class="${!revDay?"pri":"sec"}" data-rday="0">최근 ${Math.min(revDays,days.length)}일 보기</button></div></section>`}
 function vReview(){const all=allItems();const by={};all.forEach(x=>(by[x.day]=by[x.day]||[]).push(x));
  const days=Object.keys(by).map(Number).sort((a,b)=>b-a);const [ok,tot]=qStat(all);
  const modes=`<div class="chips rvm"><button class="chip${revMode==="today"?" on":""}" data-rv="today">오늘</button><button class="chip${revMode==="cat"?" on":""}" data-rv="cat">상황별</button><button class="chip${revMode==="date"?" on":""}" data-rv="date">날짜별</button></div>`;
  let sub="",body="";
  if(revMode==="today"){
-  const tn=dayNum();let recent=isLesson(new Date())?tn-1:tn;let lbl="이전 학습일";if(recent<1){recent=tn;lbl="오늘 배운 것"}
+  const tn=dayNum();const recent=tn;const lbl=isLesson(new Date())?"오늘 배운 것":"최근 학습일";
   const R0=by[recent]||[];
   const pool=[];all.filter(x=>x.day<recent).forEach(x=>(x.ex||[]).forEach((e,j)=>pool.push([x,j,e])));
   const r=rng(today()+"#"+revSalt);for(let i=pool.length-1;i>0;i--){const k=Math.floor(r()*(i+1));[pool[i],pool[k]]=[pool[k],pool[i]]}
@@ -610,9 +617,9 @@ function vCal(){const t=new Date();if(calY===null){calY=t.getFullYear();calM=t.g
   if(!isLesson(dt)){cells+=`<button class="cd rv${cls}" data-date="${k}" aria-label="${fmt(dt)} 주말 복습">${d}<small>복습</small></button>`;continue}
   const s=setFor(lessonOn(dt));const k3=s?s.filter(x=>P(x.id).k).length:0,h=s&&s.some(x=>P(x.id).hw.length);
   cells+=`<button class="cd${s&&k3===s.length?" full":k3?" part":""}${cls}" data-date="${k}" aria-label="${fmt(dt)} 외움 ${k3}/3">${d}<small>${k3}/3${h?" ✎":""}</small></button>`}
- return `<section class="card"><div class="calh"><button data-cal="-1" aria-label="이전 달">‹</button><b>${calY}년 ${calM+1}월</b><button data-cal="1" aria-label="다음 달">›</button></div>
+ return `<section class="card">${calTop("ls","날짜별 달력 · "+fmt(vDate()))}${calOpen.ls?`<div class="calh"><button data-cal="-1" aria-label="이전 달">‹</button><b>${calY}년 ${calM+1}월</b><button data-cal="1" aria-label="다음 달">›</button></div>
 <div class="cal"><i>월</i><i>화</i><i>수</i><i>목</i><i>금</i><i>토</i><i>일</i>${cells}</div>
-<p class="note">매일 새 패턴 3개(숫자 = 외운 수, ✎ = 숙제). 진한 칸은 3개 모두 외운 날. 날짜를 누르면 그날로 이동해요.</p></section>`}
+<p class="note">매일 새 패턴 3개(숫자 = 외운 수, ✎ = 숙제). 진한 칸은 3개 모두 외운 날. 날짜를 누르면 그날로 이동해요.</p>`:""}</section>`}
 function everyItem(){const out=[],seen={};for(let d=1;d<=Math.max(TOTAL_LESSONS(),dayNum());d++){const st=setFor(d);if(st)st.forEach(x=>{if(!seen[x.id]){seen[x.id]=1;out.push(Object.assign({day:d},x))}})}return out}
 function vList(){const all=allItems(),every=everyItem();const tn=dayNum();
  const chips=`<div class="chips"><button class="chip${listCat?"":" on"}" data-cat="">날짜순</button>${CATS.map(c=>`<button class="chip${listCat===c?" on":""}" data-cat="${c}">${c} ${every.filter(x=>x.cat===c).length}</button>`).join("")}</div>`;
@@ -701,6 +708,7 @@ document.addEventListener("click",async e=>{const t=e.target.closest("button");i
  if(t.dataset.slot){tab="today";slot=+t.dataset.slot;stopAll();stopMic();render();scrollTo(0,0);return}
  if(t.dataset.date){viewDay=t.dataset.date===today()?null:t.dataset.date;tab="today";slot=0;stopAll();render();scrollTo(0,0);return}
  if(t.dataset.cat!==undefined&&t.classList.contains("chip")){listCat=t.dataset.cat;listSalt=Math.random();stopAll();render();return}
+ if(t.dataset.calt){const k=t.dataset.calt;calOpen[k]=calOpen[k]?0:1;try{localStorage.setItem("eng3cal",JSON.stringify(calOpen))}catch(e){}render();return}
  if(t.dataset.cal){calM+=+t.dataset.cal;if(calM<0){calM=11;calY--}if(calM>11){calM=0;calY++}render();return}
  const a=t.dataset.act,id=t.dataset.id;
  if(a==="qchk"){qCheck(id,+t.dataset.j);return}
@@ -748,7 +756,7 @@ document.addEventListener("change",e=>{if(e.target.classList&&e.target.classList
 lsLoad();render();
 let lastSlot=curSlot(),lastDay=today();
 function autoSlot(){const cs=curSlot(),td=today();const typing=document.activeElement&&/^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName);
- if(td!==lastDay){lastDay=td;lastSlot=cs;viewDay=null;if(tab==="today"&&!typing){slot=cs;stopAll();render();scrollTo(0,0)}else render();return}
+ if(td!==lastDay){if(typing||playing||micF)return;lastDay=td;lastSlot=cs;viewDay=null;revDay=0;revSalt=0;revDays=5;rcY=rcM=calY=calM=null;if(tab==="today"){slot=cs;stopAll()}render();scrollTo(0,0);return}
  if(cs!==lastSlot){lastSlot=cs;if(tab==="today"&&!viewDay&&!typing&&!playing&&!micF){slot=cs;render();scrollTo(0,0);toast(SLOTS[cs][0]+"시 "+SLOTS[cs][1]+" 학습으로 넘어왔어요")}}}
 setInterval(autoSlot,30000);
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"){const cs=curSlot();if(tab==="today"&&!viewDay&&slot!==cs&&cs!==lastSlot){lastSlot=cs;slot=cs;render();scrollTo(0,0)}autoSlot()}});
