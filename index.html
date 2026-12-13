@@ -454,11 +454,11 @@ const WK="일월화수목금토";
 const fmt=d=>`${d.getFullYear()}년 ${d.getMonth()+1}월 ${d.getDate()}일 (${WK[d.getDay()]})`;
 const curSlot=()=>{const h=new Date().getHours();return h>=22?3:h>=17?2:h>=13?1:h>=9?0:(h<5?3:0)};
 
-let alarmT=["09:00","13:00","17:00","22:00"],dl=null,listSalt=Math.random(),listCat="",viewDay=null,calY=null,calM=null,dict=null,micF=null,micBase="",prog={},gen={},tab="today",slot=curSlot(),db=null,uid=null,sample=null,tts=null,rate=1,voiceName="",playing=false;
+let alarmT=["09:00","13:00","17:00","22:00"],dl=null,listSalt=Math.random(),listCat="",viewDay=null,calY=null,calM=null,dict=null,micF=null,micBase="",prog={},gen={},tab="today",slot=curSlot(),db=null,uid=null,sample=null,tts=null,rate=1,pitch=1.15,voiceName="",playing=false;
 
 /* ---------- storage ---------- */
-function lsLoad(){try{const j=JSON.parse(localStorage.getItem("eng3")||"{}");if(Array.isArray(j.alarm)&&j.alarm.length===4)alarmT=j.alarm;prog=j.prog||{};gen=j.gen||{};rate=j.rate||1;voiceName=j.voice||""}catch(e){}}
-function lsSave(){try{localStorage.setItem("eng3",JSON.stringify({prog,gen,rate,voice:voiceName,alarm:alarmT}))}catch(e){}}
+function lsLoad(){try{const j=JSON.parse(localStorage.getItem("eng3")||"{}");if(Array.isArray(j.alarm)&&j.alarm.length===4)alarmT=j.alarm;prog=j.prog||{};gen=j.gen||{};rate=j.rate||1;pitch=j.pitch||1.15;voiceName=j.voice||""}catch(e){}}
+function lsSave(){try{localStorage.setItem("eng3",JSON.stringify({prog,gen,rate,pitch,voice:voiceName,alarm:alarmT}))}catch(e){}}
 const base=()=>"data/users/"+uid;
 async function put(key,val){lsSave();if(!db)return;try{await db.doc(base()+"/"+key).set(Object.assign({key},val))}catch(e){toast("저장 실패: 기기에만 저장됨")}}
 function saveP(id){put("p_"+id,prog[id])}
@@ -476,7 +476,7 @@ let gb=[],us=[];
 function loadVoices(){if(!(!!window.speechSynthesis))return;const v=speechSynthesis.getVoices();gb=v.filter(x=>/en[-_]GB/i.test(x.lang));us=v.filter(x=>/en[-_]US/i.test(x.lang));if(tab==="log")render()}
 if(!!window.speechSynthesis){loadVoices();speechSynthesis.onvoiceschanged=loadVoices}
 function pickVoice(){return gb.find(v=>v.name===voiceName)||gb.find(v=>/female|Google UK English Female/i.test(v.name))||gb[0]||null}
-function wsSpeak(text,r,ac){return new Promise(res=>{const u=new SpeechSynthesisUtterance(text);u.lang=ac==="US"?"en-US":"en-GB";const v=ac==="US"?(us.find(x=>/Google US English/i.test(x.name))||us[0]):pickVoice();if(v)u.voice=v;u.rate=r;u.onend=res;u.onerror=res;speechSynthesis.speak(u)})}
+function wsSpeak(text,r,ac){return new Promise(res=>{const u=new SpeechSynthesisUtterance(text);u.lang=ac==="US"?"en-US":"en-GB";const v=ac==="US"?(us.find(x=>/Google US English/i.test(x.name))||us[0]):pickVoice();if(v)u.voice=v;u.rate=r;u.pitch=pitch;u.onend=res;u.onerror=res;speechSynthesis.speak(u)})}
 async function ttsSpeak(text,r,ac){try{await tts.speak(text,{language:ac==="US"?"en-US":"en-GB",rate:Math.max(.7,r)})}catch(e){if(e&&e.code==="viewer_stopped")throw e;try{await tts.speak(text,{language:"en",rate:Math.max(.7,r)})}catch(e2){}}}
 async function say(text,r,ac){r=r||rate;const has=ac==="US"?us.length:gb.length;if(!!window.speechSynthesis&&has)return wsSpeak(text,r,ac);if(tts)return ttsSpeak(text,r,ac);if(!!window.speechSynthesis)return wsSpeak(text,r,ac);{const b=document.getElementById("inapp");if(b)b.style.display="block";scrollTo(0,0);toast("이 화면에서는 음성이 지원되지 않아요. 위의 Chrome으로 열기를 눌러 주세요")}}
 function stopAll(){playing=false;try{speechSynthesis.cancel()}catch(e){}try{tts&&tts.stop()}catch(e){}$("#bar").style.display="none"}
@@ -642,7 +642,9 @@ function vLog(){const all=allItems();const hws=[];all.forEach(x=>P(x.id).hw.forE
  return `<h2>기록</h2><div class="stats"><div><b>${dayNum()}</b><span>학습 일차</span></div><div><b>${k}/${all.length}</b><span>외운 패턴</span></div><div><b>${hws.length}</b><span>숙제</span></div></div>
 <section class="card"><p class="lab">음성</p>${vs}
 <p class="lab" style="margin-top:14px">속도 ${rate.toFixed(2)}x</p><input id="rate" type="range" min="0.6" max="1.2" step="0.05" value="${rate}" style="width:100%;min-height:44px">
-<button class="sec" data-act="play" data-t="Fancy a cuppa? It's a bit nippy out today, isn't it?">▶ 음성 테스트</button>
+<p class="lab" style="margin-top:14px">음높이 ${pitch.toFixed(2)} <span style="font-weight:400;opacity:.7">(1.00 = 기본, 높일수록 밝은 목소리)</span></p><input id="pitch" type="range" min="0.8" max="1.6" step="0.05" value="${pitch}" style="width:100%;min-height:44px">
+<div class="row"><button class="sec" data-act="play" data-t="Fancy a cuppa? It's a bit nippy out today, isn't it?">▶ 영국 음성 테스트</button><button class="sec" data-act="play" data-a="US" data-t="Fancy a cuppa? It's a bit nippy out today, isn't it?">▶ 미국 음성 테스트</button></div>
+<p class="note" style="margin-top:10px">목소리 자체(다른 여성·남성 음성)를 바꾸려면: 휴대폰 설정 → 일반 → 텍스트 음성 변환(TTS) → Google 음성 엔진 옆 톱니바퀴 → 음성 데이터 설치 → 영어(영국) → 원하는 음성 선택. 미국 음성은 영어(미국)에서 고르면 돼요. 기기마다 메뉴 이름이 조금 다를 수 있어요.</p>
 <p class="note">${db?"기록은 계정에 저장돼 폰과 PC 어디서 열어도 이어져요.":"기록은 이 기기 브라우저에 저장돼요."}</p></section>
 <section class="card"><p class="lab">공유하기</p>
 <p style="margin:0 0 10px;font-size:15px">버튼을 누르면 앱 링크와 소개 문구가 복사돼요. 카톡이나 문자에 붙여 넣어 보내세요.</p>
@@ -750,7 +752,7 @@ document.addEventListener("click",async e=>{const t=e.target.closest("button");i
 });
 document.addEventListener("keydown",e=>{const t=e.target;if(e.key==="Enter"&&t&&t.id&&t.id.startsWith("qa_")){e.preventDefault();qCheck(t.dataset.id,+t.dataset.j)}});
 document.addEventListener("input",e=>{if(e.target.classList&&e.target.classList.contains("rateR")){rate=+e.target.value;document.querySelectorAll(".rateR").forEach(r=>{if(r!==e.target)r.value=rate});document.querySelectorAll(".rateV").forEach(v=>v.textContent=rate.toFixed(2)+"x")}});
-document.addEventListener("change",e=>{if(e.target.classList&&e.target.classList.contains("rateR")){lsSave();return}if(e.target.id==="rsfile"&&e.target.files&&e.target.files[0]){e.target.files[0].text().then(restore);e.target.value="";return}const m=/^al(\d)$/.exec(e.target.id||"");if(m&&e.target.value){alarmT[+m[1]]=e.target.value;lsSave()}if(e.target.id==="voice"){voiceName=e.target.value;lsSave()}if(e.target.id==="rate"){rate=+e.target.value;lsSave();render()}});
+document.addEventListener("change",e=>{if(e.target.classList&&e.target.classList.contains("rateR")){lsSave();return}if(e.target.id==="rsfile"&&e.target.files&&e.target.files[0]){e.target.files[0].text().then(restore);e.target.value="";return}const m=/^al(\d)$/.exec(e.target.id||"");if(m&&e.target.value){alarmT[+m[1]]=e.target.value;lsSave()}if(e.target.id==="voice"){voiceName=e.target.value;lsSave()}if(e.target.id==="rate"){rate=+e.target.value;lsSave();render()}if(e.target.id==="pitch"){pitch=+e.target.value;lsSave();render()}});
 
 /* ---------- boot ---------- */
 lsLoad();render();
